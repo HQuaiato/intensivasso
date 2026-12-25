@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intensivo &middot; dez dias de leitura</title>
+<style>:root{--cor:#a78bfa}
+*{box-sizing:border-box}
+:root{
+ --bg:#0f1115; --bg2:#161a21; --card:#1b2029; --linha:#2a3240;
+ --txt:#e7ecf3; --fraco:#9aa6b8; --mais-fraco:#6b7687;
+ --imu:#f97316; --bc:#60a5fa; --bm:#34d399; --cb:#a78bfa;
+ --aviso:#f59e0b; --dica:#22d3ee;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+ font:16px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:#7dd3fc;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- index ---------- */
+header.topo{padding:44px 0 26px;border-bottom:1px solid var(--linha);background:
+ radial-gradient(1200px 300px at 20% -40%,rgba(96,165,250,.18),transparent)}
+header.topo h1{margin:0 0 6px;font-size:30px;letter-spacing:-.02em}
+header.topo p{margin:0;color:var(--fraco);max-width:70ch}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:22px 0 6px}
+.barra input{flex:1 1 220px;min-width:180px;background:var(--bg2);border:1px solid var(--linha);
+ color:var(--txt);border-radius:9px;padding:9px 12px;font-size:14px}
+.chip{border:1px solid var(--linha);background:var(--bg2);color:var(--fraco);border-radius:999px;
+ padding:7px 14px;font-size:13px;cursor:pointer;font-weight:600}
+.chip[aria-pressed="true"]{color:#0f1115;background:var(--txt);border-color:var(--txt)}
+h2.trilha{margin:34px 0 12px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;
+ color:var(--fraco);display:flex;align-items:center;gap:10px}
+h2.trilha::after{content:"";flex:1;height:1px;background:var(--linha)}
+.grade{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));
+ margin-bottom:10px}
+.cartao{position:relative;display:flex;flex-direction:column;aspect-ratio:1/1;
+ background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:16px;
+ color:inherit;overflow:hidden;transition:.16s}
+.cartao:hover{transform:translateY(-3px);border-color:#3c4757;text-decoration:none}
+.cartao::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--cor)}
+.cartao .id{font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;
+ color:var(--cor)}
+.cartao h3{margin:9px 0 8px;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.cartao .res{font-size:12.5px;color:var(--fraco);line-height:1.5;overflow:hidden;flex:1;
+ display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
+.selos{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.selo{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;
+ border:1px solid var(--linha);border-radius:6px;padding:3px 7px;color:var(--mais-fraco)}
+.selo.on{color:#0f1115;background:var(--dica);border-color:var(--dica)}
+.vazio{color:var(--fraco);padding:40px 0;text-align:center}
+footer{color:var(--mais-fraco);font-size:12.5px;padding:40px 0;border-top:1px solid var(--linha);
+ margin-top:40px}
+
+/* ---------- aula ---------- */
+.aulatopo{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.93);
+ backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.aulatopo .wrap{display:flex;align-items:center;gap:14px;padding:11px 20px;max-width:none}
+.aulatopo .id{font:700 12px/1 ui-monospace,Menlo,monospace;color:var(--cor);letter-spacing:.08em}
+.aulatopo h1{margin:0;font-size:16px;font-weight:650;flex:1;letter-spacing:-.01em;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voltar{font-size:13px;color:var(--fraco);white-space:nowrap}
+.split{display:grid;grid-template-columns:minmax(360px,42%) 1fr;height:calc(100vh - 47px)}
+.painelv{border-right:1px solid var(--linha);background:var(--bg2);overflow-y:auto;padding:20px}
+.painelv.sticky{position:sticky;top:47px;height:calc(100vh - 47px)}
+.video{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;border:1px solid var(--linha)}
+.semvideo{border:1px dashed var(--linha);border-radius:12px;padding:22px;background:var(--card)}
+.semvideo h3{margin:0 0 8px;font-size:15px}
+.semvideo p{margin:0 0 14px;color:var(--fraco);font-size:13.5px}
+.prompt{position:relative;background:#0b0e13;border:1px solid var(--linha);border-radius:10px;
+ padding:13px 13px 13px;font:12.5px/1.6 ui-monospace,Menlo,monospace;color:#cbd5e1;
+ white-space:pre-wrap;max-height:260px;overflow:auto;margin:6px 0 14px}
+.copiar{background:var(--card);border:1px solid var(--linha);color:var(--txt);border-radius:8px;
+ padding:7px 12px;font-size:12.5px;cursor:pointer;font-weight:600}
+.copiar:hover{border-color:#3c4757}
+.painelv h4{margin:20px 0 8px;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+ color:var(--mais-fraco)}
+.painelv .meta{font-size:13px;color:var(--fraco)}
+.toc{font-size:13px;line-height:1.5}
+.toc a{display:block;color:var(--fraco);padding:3px 0 3px 0;border-left:2px solid transparent;
+ padding-left:10px}
+.toc a:hover{color:var(--txt);border-left-color:var(--cor);text-decoration:none}
+.toc a.n3{padding-left:22px;font-size:12.5px;color:var(--mais-fraco)}
+.painelt{overflow-y:auto;padding:28px 34px 80px}
+.painelt .conteudo{max-width:74ch}
+.conteudo h2{font-size:23px;margin:34px 0 12px;letter-spacing:-.015em;scroll-margin-top:60px}
+.conteudo h3{font-size:18px;margin:26px 0 10px;color:#cfe0f5;scroll-margin-top:60px}
+.conteudo h4{font-size:15.5px;margin:20px 0 8px;color:var(--fraco)}
+.conteudo p{margin:11px 0}
+.conteudo ul,.conteudo ol{margin:11px 0;padding-left:22px}
+.conteudo li{margin:5px 0}
+.conteudo hr{border:0;border-top:1px solid var(--linha);margin:28px 0}
+.conteudo code{background:#0b0e13;border:1px solid var(--linha);border-radius:5px;
+ padding:1px 5px;font-size:13px}
+.conteudo pre{background:#0b0e13;border:1px solid var(--linha);border-radius:10px;padding:14px;
+ overflow:auto}
+.conteudo pre code{border:0;background:none;padding:0}
+.conteudo blockquote{margin:16px 0;padding:2px 16px;border-left:3px solid var(--linha);
+ color:var(--fraco)}
+.tw{overflow-x:auto;margin:16px 0}
+.conteudo table{border-collapse:collapse;font-size:14px;min-width:100%}
+.conteudo th,.conteudo td{border:1px solid var(--linha);padding:8px 11px;text-align:left;
+ vertical-align:top}
+.conteudo th{background:var(--bg2);font-weight:650}
+.callout{border:1px solid var(--linha);border-left:3px solid var(--cor);border-radius:10px;
+ margin:18px 0;background:var(--card);overflow:hidden}
+.callout .ch{padding:12px 15px 0;font-weight:650;display:flex;gap:9px;align-items:baseline}
+.callout .cb{padding:2px 15px 12px}
+.callout .cb>:first-child{margin-top:6px}
+.callout .ci{color:var(--cor);font-weight:700}
+.ct-warning{--cor:var(--aviso)} .ct-tip{--cor:var(--dica)} .ct-danger{--cor:#ef4444}
+.ct-question{--cor:#a78bfa} .ct-note,.ct-info{--cor:#60a5fa} .ct-success{--cor:#34d399}
+.ct-quote,.ct-example{--cor:var(--mais-fraco)}
+details.callout summary{padding:12px 15px;cursor:pointer;font-weight:650;list-style:none;
+ display:flex;gap:9px;align-items:baseline}
+details.callout summary::-webkit-details-marker{display:none}
+details.callout[open] summary{border-bottom:1px solid var(--linha)}
+.embed{color:var(--mais-fraco);font-style:italic}
+.semnota{color:var(--mais-fraco);border-bottom:1px dotted var(--mais-fraco)}
+a.interna{border-bottom:1px solid rgba(125,211,252,.28);text-decoration:none}
+a.ref{color:#c4b5fd;border-bottom:1px solid rgba(196,181,253,.28)}
+.leituras{margin-top:44px;border-top:1px solid var(--linha);padding-top:26px}
+.leituras h2{margin-top:0}
+.lista{list-style:none;padding:0;margin:14px 0}
+.lista li{border:1px solid var(--linha);border-radius:10px;padding:12px 14px;margin:8px 0;
+ background:var(--card);display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.lista .t{flex:1 1 320px;min-width:260px}
+.lista .t b{font-weight:650;display:block;font-size:14.5px}
+.lista .t span{display:block;color:var(--fraco);font-size:12.5px;margin-top:3px}
+.bt{border:1px solid var(--linha);border-radius:8px;padding:6px 11px;font-size:12.5px;
+ font-weight:650;white-space:nowrap;background:var(--bg2);color:var(--txt)}
+.bt.pdf{border-color:#b91c1c;color:#fca5a5}
+.bt.pdf:hover{background:#b91c1c;color:#fff;text-decoration:none}
+.bt:hover{border-color:#3c4757;text-decoration:none}
+.bt.off{opacity:.45;cursor:default}
+.relacionadas{columns:2;column-gap:26px;font-size:13px;color:var(--fraco)}
+.relacionadas a{display:block;break-inside:avoid;padding:2px 0}
+@media (max-width:980px){
+ .split{grid-template-columns:1fr;height:auto}
+ .painelv{border-right:0;border-bottom:1px solid var(--linha);position:static!important;height:auto}
+ .painelt{padding:22px 18px 60px;height:auto}
+ .relacionadas{columns:1}
+}
+@media print{.aulatopo,.painelv{display:none}.split{display:block}}
+
+.cab{padding:40px 0 20px;border-bottom:1px solid var(--linha);background:
+ radial-gradient(1100px 300px at 12% -50%,rgba(167,139,250,.20),transparent)}
+.cab h1{margin:0 0 9px;font-size:31px;letter-spacing:-.025em}
+.cab .sub{margin:0;color:var(--fraco);max-width:74ch;font-size:15px}
+.painel{position:sticky;top:0;z-index:30;background:rgba(15,17,21,.95);
+ backdrop-filter:blur(10px);border-bottom:1px solid var(--linha);padding:11px 0}
+.painel .wrap{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.selo-n{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;
+ color:#0f1115;background:var(--cor);border-radius:999px;padding:7px 12px;white-space:nowrap}
+.barra-xp{flex:1 1 200px;min-width:140px;height:9px;background:var(--bg2);
+ border:1px solid var(--linha);border-radius:999px;overflow:hidden}
+.barra-xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cor),#22d3ee);
+ transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.num{font:700 13px/1 ui-monospace,Menlo,monospace;color:var(--fraco);white-space:nowrap}
+.num b{color:var(--txt)}
+.acoes{display:flex;gap:7px;margin-left:auto}
+.bt2{border:1px solid var(--linha);background:var(--bg2);color:var(--txt);border-radius:8px;
+ padding:6px 11px;font-size:12.5px;cursor:pointer;font-weight:600;text-decoration:none;
+ display:inline-block;line-height:1.35}
+.bt2:hover{border-color:#3c4757}
+.arco{margin:36px 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+ color:var(--fraco);display:flex;align-items:center;gap:11px}
+.arco::after{content:"";flex:1;height:1px;background:var(--linha)}
+.dia{border:1px solid var(--linha);border-radius:14px;background:var(--card);margin:12px 0;
+ overflow:hidden}
+.dia.pronto{border-color:#22d3ee66;background:linear-gradient(180deg,rgba(34,211,238,.07),transparent)}
+.dia>summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;gap:14px;align-items:center}
+.dia>summary::-webkit-details-marker{display:none}
+.dia>summary:hover{background:rgba(255,255,255,.02)}
+.dn{font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--cor);
+ border:1px solid var(--linha);border-radius:8px;padding:8px 9px;white-space:nowrap}
+.dia.pronto .dn{background:var(--cor);color:#0f1115;border-color:var(--cor)}
+.dt{flex:1;min-width:0}
+.dt b{display:block;font-size:16.5px;font-weight:650;letter-spacing:-.012em}
+.dt span{display:block;color:var(--fraco);font-size:12.5px;margin-top:3px}
+.anel{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;
+ background:conic-gradient(var(--cor) calc(var(--p)*1%),var(--linha) 0)}
+.anel i{width:28px;height:28px;border-radius:50%;background:var(--card);display:grid;
+ place-items:center;font:700 9.5px/1 ui-monospace,Menlo,monospace;color:var(--fraco);font-style:normal}
+.dia.pronto .anel i{color:var(--txt)}
+.corpo{padding:2px 18px 16px;border-top:1px solid var(--linha)}
+.it{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--linha)}
+.it:last-of-type{border-bottom:0}
+.it input{margin:3px 0 0;width:17px;height:17px;accent-color:var(--cor);cursor:pointer;flex:0 0 auto}
+.it .c{flex:1;min-width:0}
+.it .c b{font-weight:600;font-size:14.5px;display:block;letter-spacing:-.005em}
+.it .c .como{color:var(--fraco);font-size:12.5px;margin-top:4px;display:block;line-height:1.5}
+.it .c .onde{color:var(--mais-fraco);font-size:11.5px;margin-top:3px;display:block;
+ font-family:ui-monospace,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it.ok .c b{color:var(--mais-fraco);text-decoration:line-through}
+.it .xp{font:700 10.5px/1 ui-monospace,Menlo,monospace;color:var(--mais-fraco);
+ border:1px solid var(--linha);border-radius:6px;padding:5px 7px;white-space:nowrap}
+.it.ok .xp{color:#0f1115;background:var(--cor);border-color:var(--cor)}
+.bts{padding:0 0 11px 28px;display:flex;gap:7px;flex-wrap:wrap}
+.extra{margin-top:13px;padding:13px 15px;border:1px solid var(--linha);border-radius:10px;
+ background:var(--bg2);font-size:13.5px;line-height:1.6}
+.extra h5{margin:0 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+ color:var(--mais-fraco)}
+.conq{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin:14px 0}
+.cq{border:1px solid var(--linha);border-radius:12px;padding:13px;background:var(--card);
+ opacity:.40;transition:.25s}
+.cq.on{opacity:1;border-color:var(--cor);
+ background:linear-gradient(180deg,rgba(167,139,250,.12),var(--card))}
+.cq .ic{font-size:21px;line-height:1}
+.cq b{display:block;font-size:13.5px;margin:7px 0 3px}
+.cq span{display:block;color:var(--fraco);font-size:11.5px;line-height:1.45}
+.nota{border:1px solid var(--linha);border-left:3px solid var(--cor);border-radius:10px;
+ padding:15px 17px;background:var(--card);margin:20px 0}
+.nota p{margin:8px 0 0;color:var(--fraco);font-size:14px;line-height:1.65}
+.nota p:first-child{margin-top:0}
+.nota b{color:var(--txt)}
+.alerta{border:1px solid #f59e0b55;border-left:3px solid #f59e0b;border-radius:10px;
+ padding:13px 16px;background:rgba(245,158,11,.08);margin:18px 0;font-size:13.5px;
+ color:var(--txt);line-height:1.6}
+.alerta b{color:#fbbf24}
+.aviso{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(150%);
+ background:var(--txt);color:#0f1115;border-radius:999px;padding:11px 21px;font-weight:700;
+ font-size:14px;z-index:90;transition:transform .35s cubic-bezier(.2,.9,.2,1);
+ box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:88vw;text-align:center}
+.aviso.ver{transform:translateX(-50%) translateY(0)}
+@media (max-width:620px){.acoes{margin-left:0;width:100%}.cab h1{font-size:25px}}
+</style></head>
+<body>
+<div class="cab"><div class="wrap">
+ <h1>Intensivo &middot; 10 dias de leitura</h1>
+ <p class="sub">56 leituras. Os PDFs ficam no vault, no computador; aqui cada uma abre pelo DOI. Marque conforme avan&ccedil;ar &mdash; fica salvo neste navegador.</p>
+</div></div>
+
+<div class="painel"><div class="wrap">
+ <span class="selo-n" id="nome-nivel">Semente</span>
+ <div class="barra-xp"><i id="xp-barra"></i></div>
+ <div class="num"><b id="xp-num">0</b>/512 XP</div>
+ <div class="num"><b id="itens-num">0</b>/56 leituras</div>
+ <div class="num" id="seq">sem sequ&ecirc;ncia</div>
+ <div class="acoes">
+  <button class="bt2" id="bt-abrir">abrir tudo</button>
+  <button class="bt2" id="bt-exportar">salvar c&oacute;pia</button>
+  <button class="bt2" id="bt-importar">restaurar</button>
+  <button class="bt2" id="bt-zerar">zerar</button>
+ </div>
+</div></div>
+
+<div class="wrap">
+ <div class="nota">
+  <p><b>S&atilde;o 10 dias de cerca de 2 h 30, mais um dia 11 opcional.</b> A ordem n&atilde;o &eacute;
+  arbitr&aacute;ria: o arco 1 estabelece que o fen&ocirc;meno existe e que o campo discorda sobre ele;
+  o arco 2 ataca como medir, como validar e onde o seu projeto entra.</p>
+  <p>Em v&aacute;rios dias a leitura &eacute; <b>seletiva</b> de prop&oacute;sito &mdash; a coluna de cada
+  item diz o que ler e o que pular. Ler tudo integralmente n&atilde;o &eacute; a meta; chegar na pergunta
+  de recupera&ccedil;&atilde;o ativa do fim do dia e conseguir respond&ecirc;-la &eacute;.</p>
+  <p><b>O progresso fica neste navegador.</b> Use <b>salvar c&oacute;pia</b> de vez em quando:
+  limpar os dados do navegador apaga.</p>
+ </div>
+
+ <div class="alerta" id="alerta" style="display:none">
+  <b>Este navegador n&atilde;o deixa guardar o progresso.</b> As marcas valem s&oacute; enquanto a
+  p&aacute;gina estiver aberta. Abra o arquivo no Chrome ou no Edge, ou use
+  <b>salvar c&oacute;pia</b> antes de fechar e <b>restaurar</b> na pr&oacute;xima vez.
+ </div>
+
+ <h2 class="arco">Conquistas</h2>
+ <div class="conq"><div class="cq" data-cq="primeiro"><div class="ic">&#127793;</div><b>O primeiro dia</b><span>O dia 1 inteiro: o fenômeno importa e o método dominante não o via.</span></div><div class="cq" data-cq="arco1"><div class="ic">&#129514;</div><b>Arco 1 fechado</b><span>Os cinco dias do fenômeno e da controvérsia.</span></div><div class="cq" data-cq="arco2"><div class="ic">&#128300;</div><b>Arco 2 fechado</b><span>Medir, validar e o projeto: dias 6 a 10.</span></div><div class="cq" data-cq="semana"><div class="ic">&#128197;</div><b>Os dez dias</b><span>O intensivo inteiro, do começo ao fim.</span></div><div class="cq" data-cq="dia11"><div class="ic">&#129516;</div><b>O braço paralelo</b><span>O dia 11, que é opcional e por isso quase ninguém faz.</span></div><div class="cq" data-cq="maratona"><div class="ic">&#9889;</div><b>Maratona</b><span>Cinco leituras marcadas no mesmo dia.</span></div><div class="cq" data-cq="constancia"><div class="ic">&#128293;</div><b>Constância</b><span>Sete dias seguidos com pelo menos uma leitura.</span></div><div class="cq" data-cq="tudo"><div class="ic">&#127942;</div><b>Tudo</b><span>Os dez dias e o opcional. Não sobrou nada.</span></div></div>
+
+ <h2 class="arco">Arco 1 · O fenômeno e a controvérsia (dias 1 a 5)</h2><details class="dia" data-itens="d1-0,d1-1,d1-2,d1-3"><summary><span class="dn">DIA 1</span><span class="dt"><b>O que é uma CMN e por que ela importa no paciente</b><span>2 h 30 · 4 leituras</span></span><span class="anel" style="--p:0"><i>0%</i></span></summary><div class="corpo"><label class="it"><input type="checkbox" data-id="d1-0"><span class="c"><b>Weihua 2011 - uma única célula multinucleada forma tumores</b><span class="como"><strong>Integral.</strong> São 4.123 palavras, o mais curto da semana.</span><span class="onde">PDFs/Weihua 2011 - uma única célula multinucleada forma tumores.pdf</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1002%2Fcncr.26021" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d1-1"><span class="c"><b>Mirzayans 2018 - o ensaio clonogênico não enxerga a célula gigante dormente</b><span class="como">Integral, 3.852 palavras.</span><span class="onde">PDFs/Mirzayans 2018 - ...pdf</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.3390%2Fcancers10040118" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d1-2"><span class="c"><b>Orth 2011 - paclitaxel in vivo, slippage e multinucleação</b><span class="como"><strong>Seletivo, 35 min.</strong> Os índices mitótico e de multinucleadas ao longo do tempo, e a escala de morfologia por dose. Pule os detalhes de construção da câmara dorsal.</span><span class="onde">PMC3129392, sem PDF local</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1158%2F0008-5472.CAN-11-0412" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d1-3"><span class="c"><b>BC 5 - Multinucleação, poliploidia e PGCCs</b><span class="como">Só as seções <strong>1 (vocabulário)</strong> e <strong>2 (rotas de origem)</strong>. Pule da 3 em diante — volta nos dias 2 e 3.</span><span class="onde">aula</span></span><span class="xp">+6</span></label><div class="extra"><h5>Opcional</h5><span class="simples">REF Sikora 2020 - poliploidia e senescência induzidas por terapia</span> (PDF), como panorama.</div><div class="extra"><h5>Pergunta de recuperação ativa</h5><em>Sem olhar: qual é a evidência mais forte, em todo o material de hoje, de que uma CMN tem potencial tumorigênico — e qual é o desenho experimental que a produz?</em> Escreva três linhas antes de conferir.</div></div></details><details class="dia" data-itens="d2-0,d2-1,d2-2,d2-3"><summary><span class="dn">DIA 2</span><span class="dt"><b>Origem: como a célula fica multinucleada</b><span>2 h 30 · 4 leituras</span></span><span class="anel" style="--p:0"><i>0%</i></span></summary><div class="corpo"><label class="it"><input type="checkbox" data-id="d2-0"><span class="c"><b>Gascoigne 2008 - variação de destino celular após parada mitótica prolongada</b><span class="como"><strong>A fundo</strong>, 8.158 palavras. É o artigo do dia.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1016%2Fj.ccr.2008.07.002" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d2-1"><span class="c"><b>Zasadil 2014 - o paclitaxel mata por missegregação em fuso multipolar, não por parada mitótica</b><span class="como"><strong>Só as figuras</strong>, 30 min. O mapa dose → rota você já viu no Orth, ontem; aqui interessa a demonstração de que a dose clínica mata por missegregação. Pule a parte clínica de resposta.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1126%2Fscitranslmed.3007965" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d2-2"><span class="c"><b>Lukin 2014 - p53 e parada reversível versus multinucleação</b><span class="como"><strong>Seletivo, 30 min.</strong> Só o eixo p53 → parada reversível contra multinucleação. É o elo com o genótipo das suas linhagens.</span><span class="onde">PDF, chegou em 24/12</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1158%2F1541-7786.MCR-14-0177" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d2-3"><span class="c"><b>BC 3 - Mitose, citoesqueleto e citocinese</b><span class="como">As seções de <strong>slippage</strong> e <strong>falha de citocinese</strong>.</span><span class="onde">aula</span></span><span class="xp">+6</span></label><div class="extra"><h5>Opcional</h5><span class="simples">REF Eom 2005 - doxorrubicina induz apoptose ou catástrofe mitótica com fenótipo de senescência</span> (PDF), para o braço de doxorrubicina. <strong>Ou, melhor para hoje:</strong> <span class="simples">REF Sugita 2019 - multinucleação induzida em cultura e diferenças morfológicas</span> (PDF) — multinucleação induzida por <strong>Y-27632, sem dano ao DNA nenhum</strong>, chegando a 88%. É o controle conceitual que separa "multinucleação" de "resposta a genotóxico", e dá um experimento barato para as três linhagens.</div><div class="extra"><h5>Pergunta de recuperação ativa</h5><em>Duas células irmãs, mesma placa, mesma droga, mesma dose: uma morre na mitose e a outra escapa para a interfase como tetraploide. Explique a diferença sem usar a palavra "heterogeneidade".</em> A resposta boa descreve os dois relógios.</div></div></details><details class="dia" data-itens="d3-0,d3-1,d3-2,d3-3,d3-4"><summary><span class="dn">DIA 3</span><span class="dt"><b>Destino: morte, senescência, progênie — e o confronto do β-gal</b><span>2 h 30 · 5 leituras</span></span><span class="anel" style="--p:0"><i>0%</i></span></summary><div class="corpo"><label class="it"><input type="checkbox" data-id="d3-0"><span class="c"><b>Zhang 2014 - geração de células tronco-like pela formação de PGCCs</b><span class="como">Integral, 5.105 palavras. A tese forte do campo.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1038%2Fonc.2013.96" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d3-1"><span class="c"><b>Sliwinska 2009 - doxorrubicina induz senescência e instabilidade genômica em HCT116</b><span class="como">Integral. <strong>O lado oposto, na fonte primária.</strong></span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1016%2Fj.mad.2008.04.011" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d3-2"><span class="c"><b>Glassmann 2018 - estaurosporina gera PGCCs reversíveis em A549</b><span class="como"><strong>Só a introdução</strong> e o trecho de β-gal. Dez minutos.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1155%2F2018%2F1754085" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d3-3"><span class="c"><b>Alhaddad 2023 - MGCCs e células de Raju em U-87 após irradiação</b><span class="como"><strong>Só a Figura 7</strong> e o parágrafo que a discute.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.3390%2Fijms24021228" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d3-4"><span class="c"><b>BC 6 - Tipos de morte celular, BC 7 - Senescência</b><span class="como">As seções de senescência induzida por terapia.</span><span class="onde">aulas</span></span><span class="xp">+6</span></label><div class="extra"><h5>Pergunta de recuperação ativa</h5><em>Quatro trabalhos, quatro resultados de SA-β-gal na mesma estrutura celular. Proponha uma explicação única que acomode os quatro, e diga qual experimento a testaria.</em> Pista: olhe o que cada um chamou de "gigante", em que momento mediu, e se comparou gigante contra bulk ou tratado contra controle.</div></div></details><details class="dia" data-itens="d4-0,d4-1,d4-2,d4-3"><summary><span class="dn">DIA 4</span><span class="dt"><b>Poliploide ou multinucleado? O dia do "é mesmo poliploide?"</b><span>2 h 30 · 4 leituras</span></span><span class="anel" style="--p:0"><i>0%</i></span></summary><div class="corpo"><label class="it"><input type="checkbox" data-id="d4-0"><span class="c"><b>Bloomfield 2026 - tetraploides ou gigantes poliploides, quem é perigoso</b><span class="como">Integral, 5.507 palavras.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1016%2Fj.tcb.2026.03.003" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d4-1"><span class="c"><b>Bowes 2025 - morfologia nuclear de PGCCs e cromotripsia</b><span class="como">Integral, 7.494 palavras. É o mais importante dos dois para você.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1016%2Fj.canlet.2025.218173" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d4-2"><span class="c"><b>Nalla 2025 - modelos experimentais e computacionais para estudar PGCCs</b><span class="como"><strong>Só a seção de critérios e o escore de verificação de poliploidia.</strong> Para consultar <strong>enquanto</strong> lê os outros dois, não para ler antes.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1017%2Ferm.2025.10028" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d4-3"><span class="c"><b>Wilson 2023 - ploidia como determinante da proliferação de hepatócitos (revisão)</b><span class="como"><strong>15 min, dirigido.</strong> Só o parágrafo sobre quais células têm núcleos 2n e 4n, e a "esteira de ploidia". Pule o resto da fisiologia hepática.</span><span class="onde">PMC10862383, sem PDF local</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1055%2Fa-2211-2144" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><div class="extra"><h5>Opcional</h5><span class="simples">BC 11 - Micronúcleos, cromotripsia e transferência de DNA</span>, seção 4, para a cadeia que leva à cromotripsia — <strong>e a parte nova dela</strong>, sobre o micronúcleo que persiste e volta silenciado. Ou <span class="simples">REF Hua 2025 - endomitose como destino celular (revisão)</span> (PDF), se a pergunta do dia virar "endomitose ou endociclo?".</div><div class="extra"><h5>Pergunta de recuperação ativa</h5><em>Você tem uma imagem de DAPI com uma célula grande e dois núcleos. Liste tudo que essa imagem permite afirmar e tudo que ela não permite, e diga qual medida adicional resolveria cada item da segunda lista.</em> <strong>Acréscimo de 24/12:</strong> diga também qual é o conteúdo de DNA dessa célula em "n", e perceba que você não consegue responder sem dizer antes se está falando do núcleo ou da célula.</div></div></details><details class="dia" data-itens="d5-0,d5-1,d5-2"><summary><span class="dn">DIA 5</span><span class="dt"><b>Tronquicidade: a tese e o contra. Fecha o arco 1</b><span>2 h 30 · 3 leituras</span></span><span class="anel" style="--p:0"><i>0%</i></span></summary><div class="corpo"><label class="it"><input type="checkbox" data-id="d5-0"><span class="c"><b>Bollong 2017 - FiVe1 liga vimentina e causa catástrofe mitótica em cânceres mesenquimais</b><span class="como">Resultados e figuras. PNAS, 10 páginas.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1073%2Fpnas.1716009114" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d5-1"><span class="c"><b>Kuburich 2023 - fosforilação da vimentina induz multinucleação e perda de tronquicidade</b><span class="como">Resultados e figuras; o STAR Methods está nas páginas 12–16 se precisar do detalhe.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1016%2Fj.celrep.2023.113470" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d5-2"><span class="c"><b>Síntese escrita</b><span class="como"><strong>Reserve os últimos 40 minutos.</strong> É o produto do arco.</span><span class="onde">—</span></span><span class="xp">+6</span></label><div class="extra"><h5>Pergunta de recuperação ativa</h5><em>Multinucleação aumenta ou diminui tronquicidade? Defenda as duas respostas com dado, e depois proponha a formulação que torna a pergunta respondível.</em> A formulação boa provavelmente começa com "depende de como a célula chegou lá".</div></div></details><h2 class="arco">Arco 2 · Medir, validar e o projeto (dias 6 a 10)</h2><details class="dia" data-itens="d6-0,d6-1,d6-2,d6-3,d6-4"><summary><span class="dn">DIA 6</span><span class="dt"><b>Como se mede ploidia em imagem</b><span>2 h 30 · 5 leituras</span></span><span class="anel" style="--p:0"><i>0%</i></span></summary><div class="corpo"><label class="it"><input type="checkbox" data-id="d6-0"><span class="c"><b>Roukos 2015 - estadiamento do ciclo celular por DAPI integrado (protocolo)</b><span class="como"><strong>Seletivo, 40 min.</strong> Introdução, <em>Applications and limitations</em>, <em>Limitations of the approach</em>, <em>Experimental design</em> e os <strong>Critical steps</strong>. <strong>Pule o passo a passo numerado</strong> — protocolo não se lê linearmente, se consulta.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1038%2Fnprot.2015.016" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d6-1"><span class="c"><b>Lakadamyali 2024 - de Feulgen aos métodos modernos de imagem de DNA (revisão)</b><span class="como"><strong>Integral, 45 min.</strong> <em>Histochem Cell Biol</em>. É o panorama de cem anos de marcação de DNA, do Feulgen à super-resolução. <strong>Nota em <code>lido: abstract</code> — hoje ela vira <code>completo</code>.</strong></span><span class="onde">PDF, chegou em 24/12</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1007%2Fs00418-024-02291-z" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d6-2"><span class="c"><b>Clay 2023 - medir ploidia in situ por microscopia de luz (protocolo)</b><span class="como"><strong>25 min.</strong> <em>Methods Mol Biol</em>: dois protocolos de ploidia <em>in situ</em> — conteúdo de DNA em interfase e <strong>contagem de cromossomos condensados</strong>. O segundo é a âncora ortogonal que o Zhou fez por citometria, feita por imagem.</span><span class="onde">PDF, chegou em 24/12</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1007%2F978-1-0716-2561-3_21" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d6-3"><span class="c"><b>Schneider 2024 - scAbsolute - ploidia e replicação em célula única e REF Beigl 2020 - controle de qualidade da ploidia de células HAP1</b><span class="como"><strong>20 min para os dois juntos.</strong> Só o que cada um afirma sobre a relação tamanho–ploidia. Lidos em par, eles dão a frase honesta do seu método.</span><span class="onde">PMC10910719 e PMC7673356</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1186%2Fs13059-024-03204-y" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d6-4"><span class="c"><b>CB 3 - Imagem digital, segmentação e morfometria</b><span class="como">A seção de intensidade integrada, 20 min.</span><span class="onde">aula</span></span><span class="xp">+6</span></label><div class="extra"><h5>Pergunta de recuperação ativa</h5><em>Você mede DNA integrado por DAPI no controle e no tratado e encontra o pico de G1 deslocado para a direita no tratado. Liste quatro explicações possíveis que não sejam poliploidia, e como excluir cada uma.</em></div></div></details><details class="dia" data-itens="d7-0,d7-1,d7-2,d7-3"><summary><span class="dn">DIA 7</span><span class="dt"><b>Limiares, e a decisão do CyNuMorph escrita</b><span>2 h 45 — o dia cresceu em 24/12, e vale · 4 leituras</span></span><span class="anel" style="--p:0"><i>0%</i></span></summary><div class="corpo"><label class="it"><input type="checkbox" data-id="d7-0"><span class="c"><b>CB 9 - Limiares morfométricos e como declarar um critério</b><span class="como">Integral, ~50 min. É o dia. Ela ganhou um <strong>Tipo 5</strong> de limiar e uma <strong>terceira armadilha</strong>.</span><span class="onde">aula nova, revisada em 24/12</span></span><span class="xp">+6</span></label><label class="it"><input type="checkbox" data-id="d7-1"><span class="c"><b>Hu 2021 - paclitaxel, micronúcleos e cGAS-STING</b><span class="como"><strong>Leitura nova, 35 min.</strong> Os critérios de classificação nuclear e a justificativa da divisão em seis. Pule a parte de PD-L1 e de resposta a checkpoint — ela é do dia 11.</span><span class="onde">PMC8643310, sem PDF local</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1158%2F1535-7163.MCT-21-0195" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d7-2"><span class="c"><b>Zhou 2023, Alhaddad 2023, Pudełek 2024, Glassmann 2018, Nalla 2025, da Rosa 2026</b><span class="como"><strong>Só os Métodos</strong>, 20 min. Você já leu todos; hoje volta apenas ao parágrafo em que cada um define o corte.</span><span class="onde">PDFs</span></span><span class="xp">+6</span></label><label class="it"><input type="checkbox" data-id="d7-3"><span class="c"><b>A decisão, escrita</b><span class="como"><strong>Reserve 50 minutos.</strong> Não é resumo. É decisão.</span><span class="onde">CB 8 ou nota própria</span></span><span class="xp">+6</span></label><div class="extra"><h5>Pergunta de recuperação ativa</h5><em>Um revisor escreve: "os autores deveriam usar o limiar aceito na literatura". Responda em cinco linhas, com números.</em> <strong>Acréscimo de 24/12:</strong> a resposta agora tem duas metades, porque <strong>no eixo de contagem existe precedente aceito e você o adotou</strong>. Dizer isso fortalece a outra metade da resposta, em vez de enfraquecê-la.</div></div></details><details class="dia" data-itens="d8-0,d8-1,d8-2,d8-3,d8-4,d8-5"><summary><span class="dn">DIA 8</span><span class="dt"><b>Validação e estatística: o n, a métrica e a réplica</b><span>2 h 30 · 6 leituras</span></span><span class="anel" style="--p:0"><i>0%</i></span></summary><div class="corpo"><label class="it"><input type="checkbox" data-id="d8-0"><span class="c"><b>Lord 2020 - SuperPlots, o n é a réplica biológica e não a célula</b><span class="como">Integral. São 3.526 palavras e é o mais útil por minuto da semana.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1083%2Fjcb.202001064" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d8-1"><span class="c"><b>Pfannenstill 2026 - quantas células analisar em microscopia</b><span class="como">Integral, 5.728 palavras.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1038%2Fs41592-026-03297-2" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d8-2"><span class="c"><b>Maier-Hein 2024 - Metrics Reloaded, como escolher métrica de validação de imagem</b><span class="como"><strong>Consulta dirigida</strong>: a árvore de decisão, e a seção de <strong>detecção contra delineamento</strong>. Não leia as 11.765 palavras.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1038%2Fs41592-023-02151-z" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d8-3"><span class="c"><b>Squair 2021 - falsas descobertas por ignorar a réplica biológica</b><span class="como"><strong>Só as figuras</strong> e a seção de pseudorreplicação. É o Lord com o estrago quantificado; se o tempo apertar, é daqui que se corta.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1038%2Fs41467-021-25960-2" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d8-4"><span class="c"><b>Carella 2017 - morfometria nuclear e ploidia em neoplasia de mexilhões</b><span class="como"><strong>20 min, dirigido.</strong> Só a tabela com os valores do <strong>hemócito normal</strong> e o parágrafo que a discute. Pule toda a parte de diagnóstico de neoplasia em mexilhão.</span><span class="onde">PMC5345825, sem PDF local</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1371%2Fjournal.pone.0173219" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d8-5"><span class="c"><b>CB 4 - Estatística - fundamentos, CB 5 - Estatística aplicada à bancada</b><span class="como">As seções de réplica e de n.</span><span class="onde">aulas</span></span><span class="xp">+6</span></label><div class="extra"><h5>Pergunta de recuperação ativa</h5><em>O seu modelo tem DSC de 0,92 e você está prestes a escrever "a segmentação foi validada". O que exatamente ainda não foi validado, e qual métrica validaria?</em></div></div></details><details class="dia" data-itens="d9-0,d9-1,d9-2,d9-3"><summary><span class="dn">DIA 9</span><span class="dt"><b>O meu trabalho</b><span>2 h 45 — empatado com o dia 7 como o mais longo, e vale · 4 leituras</span></span><span class="anel" style="--p:0"><i>0%</i></span></summary><div class="corpo"><label class="it"><input type="checkbox" data-id="d9-0"><span class="c"><b>da Rosa 2026 - estados E e F de glioblastoma senescente por TMZ (você é coautor)</b><span class="como"><strong>Integral, incluindo as suplementares S1 a S10.</strong> 11.720 palavras.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1111%2Facel.70477" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d9-1"><span class="c"><b>Schwarzenbach 2025 - eixo p21-CDK1 e 2 define senescência por TMZ e explica a poliploidização</b><span class="como">Resultados e discussão, 8.357 palavras, 7 figuras.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1038%2Fs41419-025-07651-8" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d9-2"><span class="c"><b>CB 8 - CyNuMorph na prática</b><span class="como">Integral, com olhos de quem acabou de decidir o limiar.</span><span class="onde">aula</span></span><span class="xp">+6</span></label><label class="it"><input type="checkbox" data-id="d9-3"><span class="c"><b>Progresso e pendências</b><span class="como">Os <strong>26</strong> itens, um a um. Eram 21 quando esta semana foi desenhada.</span><span class="onde">nota</span></span><span class="xp">+6</span></label><div class="extra"><h5>Opcional</h5><span class="simples">REF Niu 2016 - giant cell cycle com FUCCI e live imaging</span> (PDF) — veio do dia 6, onde não era o lugar dele. É o <strong>giant cell cycle</strong> visto por FUCCI: endociclo, brotamento nuclear e filhas proliferativas em PGCCs induzidas por paclitaxel. Lido aqui, ao lado do U87-FUCCI do seu próprio artigo, ele responde a pergunta que o da Rosa deixa aberta sobre como as células E chegam a F. A nota está em <code>lido: abstract + Fig. 1</code>.</div><div class="extra"><h5>Pergunta de recuperação ativa</h5><em>Das quatro hipóteses sobre a origem das células que repovoam, qual o CyNuMorph pode ajudar a distinguir em imagem fixa, e com qual medida? E qual delas exige live-cell, sem saída?</em></div></div></details><details class="dia" data-itens="d10-0,d10-1,d10-2"><summary><span class="dn">DIA 10</span><span class="dt"><b>Curiosidade e horizonte</b><span>2 h 30 · 3 leituras</span></span><span class="anel" style="--p:0"><i>0%</i></span></summary><div class="corpo"><label class="it"><input type="checkbox" data-id="d10-0"><span class="c"><b>Kim 2017 - nucleo de presa seguestrado em Mesodinium rubrum (cleptocarion)</b><span class="como">Integral, 9.155 palavras. <strong>É a curiosidade, e está dentro do programa de propósito.</strong></span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.3389%2Ffmicb.2017.00423" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d10-1"><span class="c"><b>Casotti 2026 - câncer como sistema adaptativo multiescala, com falsificadores por escala</b><span class="como">Integral, 17 páginas.</span><span class="onde">PDF</span></span><span class="xp">+10</span></label><div class="bts"><span class="bt2" style="opacity:.5;cursor:default" title="o arquivo fica no vault, no computador">PDF no vault</span><a class="bt2" href="https://doi.org/10.1016%2Fj.biosystems.2026.105923" target="_blank" rel="noopener">DOI</a></div><label class="it"><input type="checkbox" data-id="d10-2"><span class="c"><b>As três próximas perguntas do projeto</b><span class="como"><strong>Reserve 40 minutos.</strong></span><span class="onde">nota nova</span></span><span class="xp">+6</span></label><div class="extra"><h5>Pergunta de recuperação ativa</h5><em>Nomeie três mecanismos de multinucleação sem parentesco evolutivo entre si, e diga o que isso implica para uma classificação morfológica.</em></div></div></details><details class="dia" data-itens="d11-0,d11-1,d11-2,d11-3,d11-4,d11-5,d11-6,d11-7,d11-8,d11-9,d11-10,d11-11,d11-12,d11-13"><summary><span class="dn">DIA 11</span><span class="dt"><b>Opcional: micronúcleos, que deixaram de ser só o braço paralelo</b><span>opcional · 14 leituras</span></span><span class="anel" style="--p:0"><i>0%</i></span></summary><div class="corpo"><label class="it"><input type="checkbox" data-id="d11-0"><span class="c"><b>Orth 2011 - paclitaxel in vivo, slippage e multinucleação</b><span class="como">PMC3129392</span><span class="onde">1</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1158%2F0008-5472.CAN-11-0412" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-1"><span class="c"><b>Wilson 2023 - ploidia como determinante da proliferação de hepatócitos (revisão)</b><span class="como">PMC10862383</span><span class="onde">4</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1055%2Fa-2211-2144" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-2"><span class="c"><b>Schneider 2024 - scAbsolute - ploidia e replicação em célula única</b><span class="como">PMC10910719</span><span class="onde">6</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1186%2Fs13059-024-03204-y" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-3"><span class="c"><b>Beigl 2020 - controle de qualidade da ploidia de células HAP1</b><span class="como">PMC7673356</span><span class="onde">6</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1242%2Fbio.057174" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-4"><span class="c"><b>Hu 2021 - paclitaxel, micronúcleos e cGAS-STING</b><span class="como">PMC8643310</span><span class="onde">7</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1158%2F1535-7163.MCT-21-0195" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-5"><span class="c"><b>Carella 2017 - morfometria nuclear e ploidia em neoplasia de mexilhões</b><span class="como">PMC5345825</span><span class="onde">8</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1371%2Fjournal.pone.0173219" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-6"><span class="c"><b>Orr 2021 - vigilância na anáfase impede micronúcleos</b><span class="como">PMC8595644</span><span class="onde">11</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1016%2Fj.celrep.2021.109783" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-7"><span class="c"><b>Gomes 2022 - cromossomos desalinhados que passam pelo SAC formam micronúcleos</b><span class="como">PMC9559752</span><span class="onde">11</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1016%2Fj.cub.2022.08.026" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-8"><span class="c"><b>Reimann 2020 - destino de micronúcleos induzidos por etoposídeo ao vivo</b><span class="como">PMC7502055</span><span class="onde">11</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1007%2Fs00204-020-02840-0" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-9"><span class="c"><b>Papathanasiou 2023 - defeitos de transcrição herdáveis em micronúcleos</b><span class="como">PMC10322708</span><span class="onde">11</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1038%2Fs41586-023-06157-7" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-10"><span class="c"><b>Martin 2024 - p62 controla a catástrofe do micronúcleo</b><span class="como">PMC11664475</span><span class="onde">11</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1126%2Fscience.adj7446" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-11"><span class="c"><b>Di Bona 2024 - colapso do micronúcleo por dano oxidativo</b><span class="como">PMC11610459</span><span class="onde">11</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1126%2Fscience.adj8691" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-12"><span class="c"><b>Mohr 2021 - TREX1 limita a ativação de cGAS em micronúcleos</b><span class="como">PMC7897315</span><span class="onde">11</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1016%2Fj.molcel.2020.12.037" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><label class="it"><input type="checkbox" data-id="d11-13"><span class="c"><b>Bakhoum 2018 - instabilidade cromossômica, cGAS-STING e metástase</b><span class="como">PMC5785464</span><span class="onde">9 e 11</span></span><span class="xp">+10</span></label><div class="bts"><a class="bt2" href="https://doi.org/10.1038%2Fnature25432" target="_blank" rel="noopener">DOI</a><span class="bt2" style="opacity:.45;cursor:default">sem PDF local</span></div><div class="extra"><h5>Pergunta de recuperação ativa</h5><em>Qual é o erro de inferência comum ao "cGAS está no micronúcleo, logo a via está ativa" e ao "SA-β-gal é positivo, logo a célula é senescente"?</em></div></div></details>
+</div>
+<div class="aviso" id="aviso"></div>
+<footer><div class="wrap">10 dias &middot; 56 leituras &middot; 512 XP &middot;
+gerado do META 7 por <code>gerar_cronograma.py</code></div></footer>
+<script>
+/* progresso.js - guarda o avanco no proprio navegador (localStorage). */
+(function (g) {
+  var CHAVE = "myind.intensivo.v1";
+  var est = null;
+
+  function carregar() {
+    if (est) return est;
+    try { est = JSON.parse(localStorage.getItem(CHAVE)) || {}; }
+    catch (e) { est = {}; }
+    if (!est.feitos) est.feitos = {};   // id -> data ISO (AAAA-MM-DD)
+    return est;
+  }
+  var podeGuardar = null;
+  function testar() {
+    if (podeGuardar !== null) return podeGuardar;
+    try {
+      localStorage.setItem("__t", "1");
+      podeGuardar = localStorage.getItem("__t") === "1";
+      localStorage.removeItem("__t");
+    } catch (e) { podeGuardar = false; }
+    return podeGuardar;
+  }
+  function salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(carregar())); } catch (e) {}
+  }
+  function z(n) { return (n < 10 ? "0" : "") + n; }
+  function iso(d) { return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
+
+  var P = {
+    feito: function (id) { return !!carregar().feitos[id]; },
+    quando: function (id) { return carregar().feitos[id] || null; },
+    marcar: function (id, v) {
+      var e = carregar();
+      if (v) e.feitos[id] = e.feitos[id] || iso(new Date()); else delete e.feitos[id];
+      salvar();
+      return v;
+    },
+    todos: function () { return Object.keys(carregar().feitos); },
+    hoje: function () { return iso(new Date()); },
+    /* dias de calendario seguidos, contando para tras de hoje - ou de ontem,
+       para a sequencia nao zerar antes de voce estudar hoje */
+    sequencia: function () {
+      var f = carregar().feitos, dias = {}, k;
+      for (k in f) if (f.hasOwnProperty(k)) dias[f[k]] = 1;
+      var d = new Date();
+      if (!dias[iso(d)]) d.setDate(d.getDate() - 1);
+      var n = 0;
+      while (dias[iso(d)]) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    },
+    exportar: function () {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(carregar(), null, 2)],
+               { type: "application/json" }));
+      a.download = "intensivo-" + iso(new Date()) + ".json";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    },
+    importar: function (aoTerminar) {
+      var i = document.createElement("input");
+      i.type = "file"; i.accept = "application/json,.json";
+      i.onchange = function () {
+        var f = i.files && i.files[0]; if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          try {
+            var novo = JSON.parse(r.result);
+            if (novo && novo.feitos) { est = novo; salvar(); if (aoTerminar) aoTerminar(true); }
+            else if (aoTerminar) aoTerminar(false);
+          } catch (e) { if (aoTerminar) aoTerminar(false); }
+        };
+        r.readAsText(f);
+      };
+      i.click();
+    },
+    zerar: function () { est = { feitos: {} }; salvar(); },
+    disponivel: function () { return testar(); }
+  };
+  g.Progresso = P;
+})(window);
+</script><script>var DADOS = {"itens": [{"id": "d1-0", "xp": 10, "dia": 1}, {"id": "d1-1", "xp": 10, "dia": 1}, {"id": "d1-2", "xp": 10, "dia": 1}, {"id": "d1-3", "xp": 6, "dia": 1}, {"id": "d2-0", "xp": 10, "dia": 2}, {"id": "d2-1", "xp": 10, "dia": 2}, {"id": "d2-2", "xp": 10, "dia": 2}, {"id": "d2-3", "xp": 6, "dia": 2}, {"id": "d3-0", "xp": 10, "dia": 3}, {"id": "d3-1", "xp": 10, "dia": 3}, {"id": "d3-2", "xp": 10, "dia": 3}, {"id": "d3-3", "xp": 10, "dia": 3}, {"id": "d3-4", "xp": 6, "dia": 3}, {"id": "d4-0", "xp": 10, "dia": 4}, {"id": "d4-1", "xp": 10, "dia": 4}, {"id": "d4-2", "xp": 10, "dia": 4}, {"id": "d4-3", "xp": 10, "dia": 4}, {"id": "d5-0", "xp": 10, "dia": 5}, {"id": "d5-1", "xp": 10, "dia": 5}, {"id": "d5-2", "xp": 6, "dia": 5}, {"id": "d6-0", "xp": 10, "dia": 6}, {"id": "d6-1", "xp": 10, "dia": 6}, {"id": "d6-2", "xp": 10, "dia": 6}, {"id": "d6-3", "xp": 10, "dia": 6}, {"id": "d6-4", "xp": 6, "dia": 6}, {"id": "d7-0", "xp": 6, "dia": 7}, {"id": "d7-1", "xp": 10, "dia": 7}, {"id": "d7-2", "xp": 6, "dia": 7}, {"id": "d7-3", "xp": 6, "dia": 7}, {"id": "d8-0", "xp": 10, "dia": 8}, {"id": "d8-1", "xp": 10, "dia": 8}, {"id": "d8-2", "xp": 10, "dia": 8}, {"id": "d8-3", "xp": 10, "dia": 8}, {"id": "d8-4", "xp": 10, "dia": 8}, {"id": "d8-5", "xp": 6, "dia": 8}, {"id": "d9-0", "xp": 10, "dia": 9}, {"id": "d9-1", "xp": 10, "dia": 9}, {"id": "d9-2", "xp": 6, "dia": 9}, {"id": "d9-3", "xp": 6, "dia": 9}, {"id": "d10-0", "xp": 10, "dia": 10}, {"id": "d10-1", "xp": 10, "dia": 10}, {"id": "d10-2", "xp": 6, "dia": 10}, {"id": "d11-0", "xp": 10, "dia": 11}, {"id": "d11-1", "xp": 10, "dia": 11}, {"id": "d11-2", "xp": 10, "dia": 11}, {"id": "d11-3", "xp": 10, "dia": 11}, {"id": "d11-4", "xp": 10, "dia": 11}, {"id": "d11-5", "xp": 10, "dia": 11}, {"id": "d11-6", "xp": 10, "dia": 11}, {"id": "d11-7", "xp": 10, "dia": 11}, {"id": "d11-8", "xp": 10, "dia": 11}, {"id": "d11-9", "xp": 10, "dia": 11}, {"id": "d11-10", "xp": 10, "dia": 11}, {"id": "d11-11", "xp": 10, "dia": 11}, {"id": "d11-12", "xp": 10, "dia": 11}, {"id": "d11-13", "xp": 10, "dia": 11}], "totalXP": 512, "niveis": [{"xp": 0, "nome": "Semente"}, {"xp": 76, "nome": "Broto"}, {"xp": 204, "nome": "Arbusto"}, {"xp": 358, "nome": "Árvore"}, {"xp": 512, "nome": "Árvore com fruto"}]};
+
+(function () {
+  var P = window.Progresso, porId = {}, i;
+  for (i = 0; i < DADOS.itens.length; i++) porId[DADOS.itens[i].id] = DADOS.itens[i];
+
+  function xp() {
+    var t = 0, f = P.todos(), k;
+    for (k = 0; k < f.length; k++) if (porId[f[k]]) t += porId[f[k]].xp;
+    return t;
+  }
+  function nivelDe(x) {
+    var n = DADOS.niveis[0];
+    for (var k = 0; k < DADOS.niveis.length; k++) if (x >= DADOS.niveis[k].xp) n = DADOS.niveis[k];
+    return n;
+  }
+  function doDia(d) {
+    var ids = [];
+    for (var k = 0; k < DADOS.itens.length; k++) if (DADOS.itens[k].dia === d) ids.push(DADOS.itens[k].id);
+    return ids;
+  }
+  function todosFeitos(ids) {
+    if (!ids.length) return false;
+    for (var k = 0; k < ids.length; k++) if (!P.feito(ids[k])) return false;
+    return true;
+  }
+  function faixa(de, ate) {
+    for (var d = de; d <= ate; d++) if (!todosFeitos(doDia(d))) return false;
+    return true;
+  }
+  function marcadosHoje() {
+    var hj = P.hoje(), f = P.todos(), n = 0;
+    for (var k = 0; k < f.length; k++) if (P.quando(f[k]) === hj) n++;
+    return n;
+  }
+
+  var avisoT = null;
+  function aviso(txt) {
+    var e = document.getElementById("aviso");
+    e.textContent = txt; e.className = "aviso ver";
+    clearTimeout(avisoT);
+    avisoT = setTimeout(function () { e.className = "aviso"; }, 2800);
+  }
+
+  function conquistas() {
+    var c = {
+      primeiro: todosFeitos(doDia(1)),
+      arco1: faixa(1, 5),
+      arco2: faixa(6, 10),
+      semana: faixa(1, 10),
+      dia11: todosFeitos(doDia(11)),
+      maratona: marcadosHoje() >= 5,
+      constancia: P.sequencia() >= 7
+    };
+    c.tudo = c.semana && c.dia11;
+    return c;
+  }
+
+  var antes = {};
+  function pintar(primeira) {
+    var x = xp(), n = nivelDe(x), k, j;
+    document.getElementById("xp-num").textContent = x;
+    document.getElementById("nome-nivel").textContent = n.nome;
+    document.getElementById("xp-barra").style.width =
+      (DADOS.totalXP ? (x / DADOS.totalXP * 100) : 0) + "%";
+    var s = P.sequencia();
+    document.getElementById("seq").innerHTML = s > 0
+      ? ("&#128293; <b>" + s + "</b> dia" + (s > 1 ? "s" : "") + " seguido" + (s > 1 ? "s" : ""))
+      : "sem sequencia";
+
+    var cx = document.querySelectorAll("input[type=checkbox][data-id]");
+    for (k = 0; k < cx.length; k++) {
+      var f = P.feito(cx[k].getAttribute("data-id"));
+      cx[k].checked = f;
+      var pai = cx[k].parentNode;
+      while (pai && String(pai.className).indexOf("it") !== 0) pai = pai.parentNode;
+      if (pai) pai.className = f ? "it ok" : "it";
+    }
+
+    var dias = document.querySelectorAll(".dia[data-itens]"), feitosTotal = 0;
+    for (k = 0; k < dias.length; k++) {
+      var ids = dias[k].getAttribute("data-itens");
+      ids = ids ? ids.split(",") : [];
+      var feitos = 0;
+      for (j = 0; j < ids.length; j++) if (P.feito(ids[j])) feitos++;
+      feitosTotal += feitos;
+      var pc = ids.length ? Math.round(feitos / ids.length * 100) : 0;
+      var anel = dias[k].querySelector(".anel");
+      anel.style.setProperty("--p", pc);
+      anel.querySelector("i").textContent = pc + "%";
+      dias[k].className = (ids.length && feitos === ids.length) ? "dia pronto" : "dia";
+    }
+    document.getElementById("itens-num").textContent = feitosTotal;
+
+    var c = conquistas(), novas = [], chave;
+    for (chave in c) if (c.hasOwnProperty(chave)) {
+      var el = document.querySelector('.cq[data-cq="' + chave + '"]');
+      if (el) el.className = c[chave] ? "cq on" : "cq";
+      if (c[chave] && !antes[chave] && !primeira) novas.push(el ? el.querySelector("b").textContent : chave);
+      antes[chave] = !!c[chave];
+    }
+    if (novas.length) aviso("Conquista: " + novas.join(", "));
+  }
+
+  document.addEventListener("change", function (ev) {
+    var a = ev.target;
+    if (a.tagName !== "INPUT" || a.type !== "checkbox" || !a.getAttribute("data-id")) return;
+    var id = a.getAttribute("data-id");
+    P.marcar(id, a.checked);
+    if (a.checked && porId[id]) aviso("+" + porId[id].xp + " XP");
+    pintar(false);
+  });
+  document.getElementById("bt-exportar").onclick = function () { P.exportar(); aviso("copia salva"); };
+  document.getElementById("bt-importar").onclick = function () {
+    P.importar(function (ok) { antes = {}; pintar(true); aviso(ok ? "progresso restaurado" : "arquivo invalido"); });
+  };
+  document.getElementById("bt-zerar").onclick = function () {
+    if (confirm("Apagar todo o progresso guardado neste navegador?")) {
+      P.zerar(); antes = {}; pintar(true); aviso("zerado");
+    }
+  };
+  document.getElementById("bt-abrir").onclick = function () {
+    var d = document.querySelectorAll("details.dia"), abrir = false, k;
+    for (k = 0; k < d.length; k++) if (!d[k].open) { abrir = true; break; }
+    for (k = 0; k < d.length; k++) d[k].open = abrir;
+    this.textContent = abrir ? "fechar tudo" : "abrir tudo";
+  };
+
+  if (!P.disponivel()) document.getElementById("alerta").style.display = "block";
+  pintar(true);
+})();
+</script></body></html>
