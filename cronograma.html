@@ -2,6 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cronograma · intensivo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='18.5' fill='none' stroke='%23a78bfa' stroke-width='2.4'/%3E%3Ccircle cx='18.5' cy='19.5' r='6.4' fill='%23a78bfa'/%3E%3Ccircle cx='30' cy='27.5' r='7.4' fill='%23a78bfa' opacity='.62'/%3E%3Ccircle cx='18.2' cy='32.4' r='3.4' fill='%23a78bfa' opacity='.42'/%3E%3Ccircle cx='32.6' cy='15.4' r='2.1' fill='%23a78bfa'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -145,9 +146,10 @@ a.ref{color:#c4b5fd;border-bottom:1px solid rgba(196,181,253,.28)}
 :root{--cor:#a78bfa}
 *{box-sizing:border-box}
 body{margin:0}
-.app{display:grid;grid-template-columns:272px minmax(0,1fr);align-items:start;
- max-width:1480px;margin:0 auto}
-.principal{min-width:0;padding:0 26px 60px}
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);align-items:start;
+ max-width:1720px;margin:0 auto}
+.coluna{min-width:0}
+.principal{min-width:0;padding:0 30px 72px}
 
 /* ---------- barra de progresso, fina, no topo ---------- */
 .topo{position:sticky;top:0;z-index:40;background:rgba(15,17,21,.96);
@@ -394,6 +396,120 @@ details.tops>summary:hover{color:var(--txt);border-color:#3c4757}
 footer{margin-top:40px;border-top:1px solid var(--linha);padding:18px 0;color:var(--mais-fraco);
  font-size:12px}
 
+/* ---------- marca ---------- */
+.logo{width:30px;height:30px;flex:0 0 30px;display:block}
+.marca{display:flex;align-items:center;gap:10px}
+.marca .txt{min-width:0}
+.marca .txt b{display:block;font-weight:700;font-size:15.5px;letter-spacing:-.015em;line-height:1.1}
+.marca .txt span{display:block;font-weight:400;font-size:10.5px;color:var(--mais-fraco);
+ letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+
+/* ---------- barra lateral mais compacta, para caber sem rolar ---------- */
+.roda{width:82px;height:82px;margin:0 auto 9px}
+.roda i{width:66px;height:66px}
+.roda b{font-size:18px}
+.roda small{font-size:9px;margin-top:2px}
+.cartao-n{padding:12px;margin-bottom:13px}
+.mini{margin-top:10px;padding-top:9px;font-size:11px}
+.mini b{font-size:13px}
+.ltit{margin:0 0 7px}
+.acoes{margin-top:14px;padding-top:12px}
+.lateral{padding:17px 15px 22px}
+.cq{padding:5px 8px;gap:8px;font-size:12.5px}
+.cq b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.cq .ic{font-size:13px;width:16px}
+.cqs{gap:3px}
+.nav{margin:14px 0 15px}
+.nav a{padding:7px 10px;font-size:13px}
+.lateral::-webkit-scrollbar{width:7px}
+.lateral::-webkit-scrollbar-thumb{background:var(--linha);border-radius:4px}
+.lateral::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- cronograma: a tabela de projeto ---------- */
+.tabela-proj{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 4px}
+.tabela-proj th{text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+ color:var(--mais-fraco);font-weight:600;padding:9px 10px;border-bottom:1px solid var(--linha);
+ white-space:nowrap}
+.tabela-proj td{padding:10px;border-bottom:1px solid var(--linha);color:var(--fraco);
+ vertical-align:top}
+.tabela-proj tr:hover td{background:rgba(255,255,255,.02)}
+.tabela-proj td.dia{font:700 12px/1.3 ui-monospace,Menlo,monospace;color:var(--cor);white-space:nowrap}
+.tabela-proj td.tema{color:var(--txt);font-weight:600;min-width:230px}
+.tabela-proj td.tema a{color:inherit;text-decoration:none}
+.tabela-proj td.tema a:hover{text-decoration:underline}
+.tabela-proj td.n{font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:nowrap}
+.tabela-proj td.ent{font-size:12.5px;line-height:1.45;min-width:220px}
+.tabela-proj td.ver{font-size:12px;line-height:1.5;color:var(--fraco);min-width:155px}
+.tabela-proj td.ver i{font-style:normal;color:var(--mais-fraco)}
+.tabela-proj .mini-barra{width:52px;height:6px;background:var(--bg2);border:1px solid var(--linha);
+ border-radius:999px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:7px}
+.tabela-proj .mini-barra i{display:block;height:100%;width:0;background:var(--cor)}
+.tabela-proj tr.arco-sep td{background:var(--bg2);color:var(--mais-fraco);font-size:10px;
+ letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:7px 10px}
+.marcacao{display:inline-block;font:600 10px/1 ui-monospace,Menlo,monospace;border:1px solid var(--linha);
+ border-radius:5px;padding:4px 6px;margin:0 3px 3px 0;color:var(--mais-fraco)}
+.marcacao.sim{color:var(--cor);border-color:var(--cor)}
+
+/* ---------- cronograma: o calendário ---------- */
+.cal{margin:14px 0 6px}
+.cal-cab{display:grid;grid-template-columns:76px repeat(7,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.cal-cab span{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--mais-fraco);
+ padding-left:3px}
+.cal-sem{display:grid;grid-template-columns:76px repeat(7,minmax(0,1fr));gap:8px;margin-bottom:8px;
+ align-items:stretch}
+.cal-rot{display:flex;align-items:center;font-size:11px;color:var(--mais-fraco);
+ font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em;line-height:1.3}
+.cal-cel{border:1px solid var(--linha);border-radius:10px;background:var(--card);padding:9px;
+ min-height:88px;display:flex;flex-direction:column;gap:5px;text-decoration:none;color:inherit}
+.cal-cel.vaga{background:transparent;border-style:dashed;opacity:.45;justify-content:center;
+ align-items:center;font-size:11px;color:var(--mais-fraco)}
+.cal-cel.pronto{border-color:var(--cor);background:linear-gradient(180deg,rgba(167,139,250,.12),var(--card))}
+.cal-cel:not(.vaga):hover{border-color:#3c4757}
+.cal-cel .nd{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.07em;color:var(--cor)}
+.cal-cel .tt2{font-size:11.5px;font-weight:600;line-height:1.3;color:var(--txt);
+ display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cal-cel .pp{margin-top:auto;font:700 10px/1 ui-monospace,Menlo,monospace;color:var(--mais-fraco)}
+.cal-cel.pronto .pp{color:var(--cor)}
+
+/* ---------- bloquinho de notas ---------- */
+.fab{position:fixed;right:22px;bottom:22px;z-index:95;width:52px;height:52px;border-radius:50%;
+ border:1px solid var(--linha);background:var(--card);color:var(--txt);cursor:pointer;
+ display:grid;place-items:center;box-shadow:0 8px 26px rgba(0,0,0,.45);font-size:20px;
+ font-family:inherit;transition:transform .2s,border-color .2s}
+.fab:hover{transform:translateY(-2px);border-color:var(--cor)}
+.fab .ponto{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;
+ background:var(--cor);display:none}
+.fab.tem .ponto{display:block}
+.bloco{position:fixed;right:22px;bottom:86px;z-index:96;width:min(420px,calc(100vw - 44px));
+ max-height:min(640px,calc(100vh - 130px));display:none;flex-direction:column;
+ border:1px solid var(--linha);border-radius:14px;background:var(--card);
+ box-shadow:0 18px 50px rgba(0,0,0,.55);overflow:hidden}
+.bloco.ver{display:flex}
+.bloco header{display:flex;align-items:center;gap:9px;padding:12px 14px;
+ border-bottom:1px solid var(--linha);background:var(--bg2)}
+.bloco header b{font-size:13.5px;flex:1}
+.bloco .x{border:0;background:transparent;color:var(--fraco);cursor:pointer;font-size:17px;
+ line-height:1;padding:3px 6px;font-family:inherit}
+.bloco .x:hover{color:var(--txt)}
+.bloco .rolo{overflow-y:auto;padding:4px 0}
+details.bl{border-bottom:1px solid var(--linha)}
+details.bl:last-of-type{border-bottom:0}
+details.bl>summary{list-style:none;cursor:pointer;padding:11px 14px;display:flex;align-items:center;
+ gap:9px;font-size:13px;font-weight:600}
+details.bl>summary::-webkit-details-marker{display:none}
+details.bl>summary:hover{background:rgba(255,255,255,.03)}
+details.bl>summary .qtd{margin-left:auto;font:600 10px/1 ui-monospace,Menlo,monospace;
+ color:var(--mais-fraco);border:1px solid var(--linha);border-radius:999px;padding:4px 7px}
+details.bl .dentro{padding:0 14px 13px}
+details.bl .dica{color:var(--mais-fraco);font-size:11.5px;line-height:1.5;margin:0 0 8px}
+details.bl textarea{width:100%;min-height:148px;resize:vertical;border:1px solid var(--linha);
+ border-radius:9px;background:var(--bg2);color:var(--txt);padding:11px 12px;font:13px/1.65 inherit;
+ outline:none}
+details.bl textarea:focus{border-color:var(--cor)}
+.bloco footer{display:flex;gap:7px;align-items:center;padding:10px 14px;
+ border-top:1px solid var(--linha);background:var(--bg2);flex-wrap:wrap}
+.bloco footer .st{font-size:11.5px;color:var(--mais-fraco);margin-left:auto}
+
 @media (max-width:900px){
  .app{grid-template-columns:1fr}
  .lateral{position:static;height:auto;border-right:0;border-bottom:1px solid var(--linha)}
@@ -406,7 +522,7 @@ footer{margin-top:40px;border-top:1px solid var(--linha);padding:18px 0;color:va
 </head><body>
 <div class="app">
 <aside class="lateral">
-  <p class="marca">Intensivo<span>dez dias de leitura</span></p>
+  <p class="marca"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--cor)" stroke-width="2.4" opacity=".85"/><circle cx="18.5" cy="19.5" r="6.4" fill="var(--cor)"/><circle cx="30" cy="27.5" r="7.4" fill="var(--cor)" opacity=".62"/><circle cx="18.2" cy="32.4" r="3.4" fill="var(--cor)" opacity=".42"/><circle cx="32.6" cy="15.4" r="2.1" fill="var(--cor)"/></svg><span class="txt"><b>Intensivo</b><span>dez dias de leitura</span></span></p>
   <nav class="nav"><a href="index.html"><i>■</i>Os dias</a><a href="cronograma.html" class="aqui"><i>▦</i>Cronograma</a><a href="progresso.html"><i>◠</i>Progresso</a></nav>
   <div class="cartao-n">
     <div class="roda" id="roda" style="--p:0"><i><span><b id="roda-n">0%</b>
@@ -419,24 +535,25 @@ footer{margin-top:40px;border-top:1px solid var(--linha);padding:18px 0;color:va
     </div>
   </div>
   <p class="ltit">Conquistas</p>
-  <div class="cqs"><div class="cq" id="cq-inicio"><span class="ic">▸</span><span><b>Primeira leitura</b><span>começar vale mais que planejar</span></span></div><div class="cq" id="cq-dia1"><span class="ic">✓</span><span><b>Um dia inteiro</b><span>fechar um dia, teste incluso</span></span></div><div class="cq" id="cq-arco1"><span class="ic">◆</span><span><b>Arco 1 fechado</b><span>o fenômeno existe e o campo discorda</span></span></div><div class="cq" id="cq-tres"><span class="ic">▰</span><span><b>Três dias seguidos</b><span>sequência de três</span></span></div><div class="cq" id="cq-quiz"><span class="ic">★</span><span><b>Cinco em cinco</b><span>um teste inteiro sem erro</span></span></div><div class="cq" id="cq-topicos"><span class="ic">●</span><span><b>Vinte tópicos</b><span>ler o resultado, não só o artigo</span></span></div><div class="cq" id="cq-metade"><span class="ic">◑</span><span><b>Metade do caminho</b><span>50% do intensivo</span></span></div><div class="cq" id="cq-fim"><span class="ic">⚑</span><span><b>Intensivo completo</b><span>os dez dias e o extra</span></span></div></div>
+  <div class="cqs"><div class="cq" id="cq-inicio" title="começar vale mais que planejar"><span class="ic">▸</span><span><b>Primeira leitura</b></span></div><div class="cq" id="cq-dia1" title="fechar um dia, teste incluso"><span class="ic">✓</span><span><b>Um dia inteiro</b></span></div><div class="cq" id="cq-arco1" title="o fenômeno existe e o campo discorda"><span class="ic">◆</span><span><b>Arco 1 fechado</b></span></div><div class="cq" id="cq-tres" title="sequência de três"><span class="ic">▰</span><span><b>Três dias seguidos</b></span></div><div class="cq" id="cq-quiz" title="um teste inteiro sem erro"><span class="ic">★</span><span><b>Cinco em cinco</b></span></div><div class="cq" id="cq-topicos" title="ler o resultado, não só o artigo"><span class="ic">●</span><span><b>Vinte tópicos</b></span></div><div class="cq" id="cq-metade" title="50% do intensivo"><span class="ic">◑</span><span><b>Metade do caminho</b></span></div><div class="cq" id="cq-fim" title="os dez dias e os extras"><span class="ic">⚑</span><span><b>Intensivo completo</b></span></div></div>
   <div class="acoes">
     <button class="bt2" onclick="salvarCopia()">salvar cópia</button>
     <button class="bt2" onclick="restaurar()">restaurar</button>
     <button class="bt2" onclick="zerar()">zerar</button>
   </div>
 </aside>
-<div>
+<div class="coluna">
 <div class="topo"><div class="linha">
   <div class="tt">Progressão<small id="cont">0 leituras</small></div>
   <div class="barra-xp"><i id="barra"></i></div>
   <div class="pct" id="pct">0%</div>
 </div></div>
 <main class="principal">
-<header class="cab"><h1>Cronograma</h1><p class="sub">Os onze dias de uma vez: carga, o que cada um tem e quanto já avançou. Clique num dia para abrir.</p></header><h3 style="margin:26px 0 2px;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--fraco)">Arco 1 — O fenômeno e a controvérsia (dias 1 a 5)</h3><div class="grade-sem"><a class="cel" id="cel-1" href="index.html#dia-1"><span class="top"><span class="dn">DIA 1</span><span class="anel" id="canel-1" style="--p:0"><i id="canelt-1">0%</i></span></span><h4>O que é uma CMN e por que ela importa no paciente</h4><span class="meta"><span class="tag">2 h 30</span><span class="tag">3 leituras</span><span class="tag">7 tópicos</span><span class="tag">teste</span><span class="tag">vídeo</span></span></a><a class="cel" id="cel-2" href="index.html#dia-2"><span class="top"><span class="dn">DIA 2</span><span class="anel" id="canel-2" style="--p:0"><i id="canelt-2">0%</i></span></span><h4>Origem: como a célula fica multinucleada</h4><span class="meta"><span class="tag">2 h 30</span><span class="tag">3 leituras</span><span class="tag">15 tópicos</span><span class="tag">teste</span><span class="tag">vídeo</span></span></a><a class="cel" id="cel-3" href="index.html#dia-3"><span class="top"><span class="dn">DIA 3</span><span class="anel" id="canel-3" style="--p:0"><i id="canelt-3">0%</i></span></span><h4>Destino: morte, senescência, progênie — e o confronto do β-gal</h4><span class="meta"><span class="tag">2 h 30</span><span class="tag">4 leituras</span><span class="tag">10 tópicos</span><span class="tag">teste</span><span class="tag">sem vídeo</span></span></a><a class="cel" id="cel-4" href="index.html#dia-4"><span class="top"><span class="dn">DIA 4</span><span class="anel" id="canel-4" style="--p:0"><i id="canelt-4">0%</i></span></span><h4>Poliploide ou multinucleado? O dia do "é mesmo poliploide?"</h4><span class="meta"><span class="tag">2 h 30</span><span class="tag">4 leituras</span><span class="tag">9 tópicos</span><span class="tag">teste</span><span class="tag">vídeo</span></span></a><a class="cel" id="cel-5" href="index.html#dia-5"><span class="top"><span class="dn">DIA 5</span><span class="anel" id="canel-5" style="--p:0"><i id="canelt-5">0%</i></span></span><h4>Tronquicidade: a tese e o contra. Fecha o arco 1</h4><span class="meta"><span class="tag">2 h 30</span><span class="tag">3 leituras</span><span class="tag">14 tópicos</span><span class="tag">teste</span><span class="tag">vídeo</span></span></a></div><h3 style="margin:26px 0 2px;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--fraco)">Arco 2 — Medir, validar e o projeto (dias 6 a 10)</h3><div class="grade-sem"><a class="cel" id="cel-6" href="index.html#dia-6"><span class="top"><span class="dn">DIA 6</span><span class="anel" id="canel-6" style="--p:0"><i id="canelt-6">0%</i></span></span><h4>Como se mede ploidia em imagem</h4><span class="meta"><span class="tag">2 h 30</span><span class="tag">4 leituras</span><span class="tag">16 tópicos</span><span class="tag">teste</span><span class="tag">sem vídeo</span></span></a><a class="cel" id="cel-7" href="index.html#dia-7"><span class="top"><span class="dn">DIA 7</span><span class="anel" id="canel-7" style="--p:0"><i id="canelt-7">0%</i></span></span><h4>Limiares, e a decisão do CyNuMorph escrita</h4><span class="meta"><span class="tag">2 h 45</span><span class="tag">3 leituras</span><span class="tag">teste</span><span class="tag">vídeo</span></span></a><a class="cel" id="cel-8" href="index.html#dia-8"><span class="top"><span class="dn">DIA 8</span><span class="anel" id="canel-8" style="--p:0"><i id="canelt-8">0%</i></span></span><h4>Validação e estatística: o n, a métrica e a réplica</h4><span class="meta"><span class="tag">2 h 30</span><span class="tag">5 leituras</span><span class="tag">18 tópicos</span><span class="tag">teste</span><span class="tag">sem vídeo</span></span></a><a class="cel" id="cel-9" href="index.html#dia-9"><span class="top"><span class="dn">DIA 9</span><span class="anel" id="canel-9" style="--p:0"><i id="canelt-9">0%</i></span></span><h4>O meu trabalho</h4><span class="meta"><span class="tag">2 h 45</span><span class="tag">3 leituras</span><span class="tag">8 tópicos</span><span class="tag">teste</span><span class="tag">vídeo</span></span></a><a class="cel" id="cel-10" href="index.html#dia-10"><span class="top"><span class="dn">DIA 10</span><span class="anel" id="canel-10" style="--p:0"><i id="canelt-10">0%</i></span></span><h4>Curiosidade e horizonte</h4><span class="meta"><span class="tag">2 h 30</span><span class="tag">3 leituras</span><span class="tag">4 tópicos</span><span class="tag">teste</span><span class="tag">vídeo</span></span></a><a class="cel" id="cel-11" href="index.html#dia-11"><span class="top"><span class="dn">DIA 11</span><span class="anel" id="canel-11" style="--p:0"><i id="canelt-11">0%</i></span></span><h4>Opcional: micronúcleos, que deixaram de ser só o braço paralelo</h4><span class="meta"><span class="tag">2 × 2 h</span><span class="tag">14 leituras</span><span class="tag">teste</span><span class="tag">vídeo</span></span></a></div><div class="alerta"><b>O dia 11 é opcional e é o maior de todos.</b> Se a semana apertar, ele é o primeiro a sair — e nada do arco 2 depende dele.</div><footer>Gerado de <code>01 Mestrado/Estudo/META 7</code>, <code>Perguntas do intensivo</code> e das notas REF do vault, por <code>99 Sistema/scripts/gerar_cronograma.py</code>. O progresso fica neste navegador.</footer>
+<header class="cab"><h1>Cronograma</h1><p class="sub">O intensivo é de 10 dias de cerca de 2 h 30, mais 2 extras. Abaixo, as duas leituras do mesmo plano: a tabela de execução e o calendário.</p></header><div class="painel"><h3>Cronograma de execução</h3><p class="leg">Cada dia como etapa: carga, material, como se verifica e o que fica pronto no fim. A coluna de entregável mostra — onde o plano ainda não declarou um.</p><div style="overflow-x:auto"><table class="tabela-proj"><thead><tr><th>Dia</th><th>Tema</th><th>Carga</th><th>Material</th><th>Verificação</th><th>Entregável</th><th>Avanço</th></tr></thead><tbody><tr class="arco-sep"><td colspan="7">Arco 1 — O fenômeno e a controvérsia (dias 1 a 5)</td></tr><tr><td class="dia">Dia 1</td><td class="tema"><a href="index.html#dia-1">O que é uma CMN e por que ela importa no paciente</a></td><td class="n">2 h 30</td><td class="n">3 leituras · 7 tópicos</td><td class="ver">5 perguntas · recuperação ativa · roteiro de vídeo</td><td class="ent"><span style="color:var(--mais-fraco)">—</span></td><td class="n"><span class="mini-barra"><i id="mb-1"></i></span><span id="mp-1">0%</span></td></tr><tr><td class="dia">Dia 2</td><td class="tema"><a href="index.html#dia-2">Origem: como a célula fica multinucleada</a></td><td class="n">2 h 30</td><td class="n">3 leituras · 15 tópicos</td><td class="ver">5 perguntas · recuperação ativa · roteiro de vídeo</td><td class="ent"><span style="color:var(--mais-fraco)">—</span></td><td class="n"><span class="mini-barra"><i id="mb-2"></i></span><span id="mp-2">0%</span></td></tr><tr><td class="dia">Dia 3</td><td class="tema"><a href="index.html#dia-3">Destino: morte, senescência, progênie — e o confronto do β-gal</a></td><td class="n">2 h 30</td><td class="n">4 leituras · 10 tópicos</td><td class="ver">5 perguntas · recuperação ativa · <i>sem vídeo</i></td><td class="ent"><span style="color:var(--mais-fraco)">—</span></td><td class="n"><span class="mini-barra"><i id="mb-3"></i></span><span id="mp-3">0%</span></td></tr><tr><td class="dia">Dia 4</td><td class="tema"><a href="index.html#dia-4">Poliploide ou multinucleado? O dia do "é mesmo poliploide?"</a></td><td class="n">2 h 30</td><td class="n">4 leituras · 9 tópicos</td><td class="ver">5 perguntas · recuperação ativa · roteiro de vídeo</td><td class="ent"><span style="color:var(--mais-fraco)">—</span></td><td class="n"><span class="mini-barra"><i id="mb-4"></i></span><span id="mp-4">0%</span></td></tr><tr><td class="dia">Dia 5</td><td class="tema"><a href="index.html#dia-5">Tronquicidade: a tese e o contra. Fecha o arco 1</a></td><td class="n">2 h 30</td><td class="n">3 leituras · 14 tópicos</td><td class="ver">5 perguntas · recuperação ativa · roteiro de vídeo</td><td class="ent"><span style="color:var(--mais-fraco)">—</span></td><td class="n"><span class="mini-barra"><i id="mb-5"></i></span><span id="mp-5">0%</span></td></tr><tr class="arco-sep"><td colspan="7">Arco 2 — Medir, validar e o projeto (dias 6 a 10, mais os extras 11 e 12)</td></tr><tr><td class="dia">Dia 6</td><td class="tema"><a href="index.html#dia-6">Como se mede ploidia em imagem</a></td><td class="n">2 h 30</td><td class="n">4 leituras · 16 tópicos</td><td class="ver">5 perguntas · recuperação ativa · <i>sem vídeo</i></td><td class="ent"><span style="color:var(--mais-fraco)">—</span></td><td class="n"><span class="mini-barra"><i id="mb-6"></i></span><span id="mp-6">0%</span></td></tr><tr><td class="dia">Dia 7</td><td class="tema"><a href="index.html#dia-7">Limiares, e a decisão do CyNuMorph escrita</a></td><td class="n">2 h 45</td><td class="n">3 leituras</td><td class="ver">5 perguntas · recuperação ativa · roteiro de vídeo</td><td class="ent"><span style="color:var(--mais-fraco)">—</span></td><td class="n"><span class="mini-barra"><i id="mb-7"></i></span><span id="mp-7">0%</span></td></tr><tr><td class="dia">Dia 8</td><td class="tema"><a href="index.html#dia-8">Validação e estatística: o n, a métrica e a réplica</a></td><td class="n">2 h 30</td><td class="n">5 leituras · 18 tópicos</td><td class="ver">5 perguntas · recuperação ativa · <i>sem vídeo</i></td><td class="ent"><span style="color:var(--mais-fraco)">—</span></td><td class="n"><span class="mini-barra"><i id="mb-8"></i></span><span id="mp-8">0%</span></td></tr><tr><td class="dia">Dia 9</td><td class="tema"><a href="index.html#dia-9">O meu trabalho</a></td><td class="n">2 h 45</td><td class="n">3 leituras · 8 tópicos</td><td class="ver">5 perguntas · recuperação ativa · roteiro de vídeo</td><td class="ent"><span style="color:var(--mais-fraco)">—</span></td><td class="n"><span class="mini-barra"><i id="mb-9"></i></span><span id="mp-9">0%</span></td></tr><tr><td class="dia">Dia 10</td><td class="tema"><a href="index.html#dia-10">Curiosidade e horizonte</a></td><td class="n">2 h 30</td><td class="n">3 leituras · 4 tópicos</td><td class="ver">5 perguntas · recuperação ativa · roteiro de vídeo</td><td class="ent">Três perguntas que o seu projeto pode responder nos próximos doze meses, cada uma com: a medida que a responde, o experimento, e o que seria uma respo…</td><td class="n"><span class="mini-barra"><i id="mb-10"></i></span><span id="mp-10">0%</span></td></tr><tr><td class="dia">Dia 11</td><td class="tema"><a href="index.html#dia-11">Opcional: micronúcleos, que deixaram de ser só o braço paralelo</a></td><td class="n">2 × 2 h</td><td class="n">10 leituras · 21 tópicos</td><td class="ver">5 perguntas · recuperação ativa · roteiro de vídeo</td><td class="ent"><span style="color:var(--mais-fraco)">—</span></td><td class="n"><span class="mini-barra"><i id="mb-11"></i></span><span id="mp-11">0%</span></td></tr><tr><td class="dia">Dia 12</td><td class="tema"><a href="index.html#dia-12">Extra: o CyNuMorph confrontado com o que o campo já construiu</a></td><td class="n">2 h 30</td><td class="n">5 leituras · 6 tópicos</td><td class="ver">5 perguntas · recuperação ativa · <i>sem vídeo</i></td><td class="ent">Uma lista, no vault, de cada decisão dos dias 6 a 8 com o estado dela no código: **escrita, a escrever, ou decidida contra**. Para cada "a escrever", …</td><td class="n"><span class="mini-barra"><i id="mb-12"></i></span><span id="mp-12">0%</span></td></tr></tbody></table></div></div><div class="painel"><h3>O mesmo plano, em calendário</h3><p class="leg">Duas semanas de segunda a sexta, mais os extras. As datas são relativas: a semana começa quando você começar.</p><div class="cal"><div class="cal-cab"><span></span><span>Segunda</span><span>Terça</span><span>Quarta</span><span>Quinta</span><span>Sexta</span><span>Sábado</span><span>Domingo</span></div><div class="cal-sem"><span class="cal-rot">Semana 1</span><a class="cal-cel" id="cc-1" href="index.html#dia-1"><span class="nd">DIA 1</span><span class="tt2">O que é uma CMN e por que ela importa no paciente</span><span class="pp" id="cp-1">0%</span></a><a class="cal-cel" id="cc-2" href="index.html#dia-2"><span class="nd">DIA 2</span><span class="tt2">Origem: como a célula fica multinucleada</span><span class="pp" id="cp-2">0%</span></a><a class="cal-cel" id="cc-3" href="index.html#dia-3"><span class="nd">DIA 3</span><span class="tt2">Destino: morte, senescência, progênie — e o confronto do β-gal</span><span class="pp" id="cp-3">0%</span></a><a class="cal-cel" id="cc-4" href="index.html#dia-4"><span class="nd">DIA 4</span><span class="tt2">Poliploide ou multinucleado? O dia do "é mesmo poliploide?"</span><span class="pp" id="cp-4">0%</span></a><a class="cal-cel" id="cc-5" href="index.html#dia-5"><span class="nd">DIA 5</span><span class="tt2">Tronquicidade: a tese e o contra. Fecha o arco 1</span><span class="pp" id="cp-5">0%</span></a><span class="cal-cel vaga">descanso</span><span class="cal-cel vaga">descanso</span></div><div class="cal-sem"><span class="cal-rot">Semana 2</span><a class="cal-cel" id="cc-6" href="index.html#dia-6"><span class="nd">DIA 6</span><span class="tt2">Como se mede ploidia em imagem</span><span class="pp" id="cp-6">0%</span></a><a class="cal-cel" id="cc-7" href="index.html#dia-7"><span class="nd">DIA 7</span><span class="tt2">Limiares, e a decisão do CyNuMorph escrita</span><span class="pp" id="cp-7">0%</span></a><a class="cal-cel" id="cc-8" href="index.html#dia-8"><span class="nd">DIA 8</span><span class="tt2">Validação e estatística: o n, a métrica e a réplica</span><span class="pp" id="cp-8">0%</span></a><a class="cal-cel" id="cc-9" href="index.html#dia-9"><span class="nd">DIA 9</span><span class="tt2">O meu trabalho</span><span class="pp" id="cp-9">0%</span></a><a class="cal-cel" id="cc-10" href="index.html#dia-10"><span class="nd">DIA 10</span><span class="tt2">Curiosidade e horizonte</span><span class="pp" id="cp-10">0%</span></a><span class="cal-cel vaga">descanso</span><span class="cal-cel vaga">descanso</span></div><div class="cal-sem"><span class="cal-rot">Extras<br>opcionais</span><a class="cal-cel" id="cc-11" href="index.html#dia-11"><span class="nd">DIA 11</span><span class="tt2">Opcional: micronúcleos, que deixaram de ser só o braço paralelo</span><span class="pp" id="cp-11">0%</span></a><a class="cal-cel" id="cc-12" href="index.html#dia-12"><span class="nd">DIA 12</span><span class="tt2">Extra: o CyNuMorph confrontado com o que o campo já construiu</span><span class="pp" id="cp-12">0%</span></a><span class="cal-cel vaga">—</span><span class="cal-cel vaga">—</span><span class="cal-cel vaga">—</span><span class="cal-cel vaga">descanso</span><span class="cal-cel vaga">descanso</span></div></div></div><div class="alerta"><b>Os extras são os maiores e são os primeiros a sair.</b> O dia 11 tem 14 leituras e o dia 12 depende de decisões dos dias 6 a 8. Nada do arco 2 depende deles.</div><footer>Gerado de <code>01 Mestrado/Estudo/META 7</code>, <code>Perguntas do intensivo</code> e das notas REF do vault, por <code>99 Sistema/scripts/gerar_cronograma.py</code>. O progresso fica neste navegador.</footer>
 </main></div></div>
+<button class="fab" id="fab" onclick="verBloco()" title="Bloquinho de notas" aria-label="Bloquinho de notas">✎<span class="ponto"></span></button><div class="bloco" id="bloco" role="dialog" aria-label="Bloquinho de notas"><header>✎<b>Bloquinho</b><button class="x" onclick="verBloco(false)" aria-label="Fechar">×</button></header><div class="rolo"><details class="bl" open><summary><span class="seta">▸</span>◧ CyNuMorph<span class="qtd" id="qtd-cynu">0</span></summary><div class="dentro"><p class="dica">O que o app precisa passar a fazer. Decisão escrita aqui é decisão tomada; no dia 12 esta gaveta vira a lista de mudanças.</p><textarea id="nt-cynu" data-gaveta="cynu" placeholder="Escreva aqui."></textarea></div></details><details class="bl"><summary><span class="seta">▸</span>◫ Geral do mestrado<span class="qtd" id="qtd-mest">0</span></summary><div class="dentro"><p class="dica">O que a leitura mexe na dissertação, no desenho experimental ou na reunião com o Eduardo.</p><textarea id="nt-mest" data-gaveta="mest" placeholder="Escreva aqui."></textarea></div></details><details class="bl"><summary><span class="seta">▸</span>◪ Extra<span class="qtd" id="qtd-extra">0</span></summary><div class="dentro"><p class="dica">O resto: ideia solta, pergunta para a aluna de IC, artigo para procurar depois.</p><textarea id="nt-extra" data-gaveta="extra" placeholder="Escreva aqui."></textarea></div></details></div><footer><button class="bt2" onclick="baixarNotas()">baixar .md</button><button class="bt2" onclick="limparNotas()">limpar</button><span class="st" id="bl-st">guardado neste navegador</span></footer></div>
 <div class="aviso" id="aviso"></div>
-<script>var DADOS = {"itens":[{"id":"L1-0","xp":10,"dia":1,"tipo":"leitura"},{"id":"T1-0-0","xp":3,"dia":1,"tipo":"topico"},{"id":"T1-0-1","xp":3,"dia":1,"tipo":"topico"},{"id":"T1-0-2","xp":3,"dia":1,"tipo":"topico"},{"id":"T1-0-3","xp":3,"dia":1,"tipo":"topico"},{"id":"T1-0-4","xp":3,"dia":1,"tipo":"topico"},{"id":"T1-0-5","xp":3,"dia":1,"tipo":"topico"},{"id":"L1-1","xp":10,"dia":1,"tipo":"leitura"},{"id":"T1-1-0","xp":3,"dia":1,"tipo":"topico"},{"id":"L1-2","xp":10,"dia":1,"tipo":"leitura"},{"id":"L2-0","xp":10,"dia":2,"tipo":"leitura"},{"id":"T2-0-0","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-0-1","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-0-2","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-0-3","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-0-4","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-0-5","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-0-6","xp":3,"dia":2,"tipo":"topico"},{"id":"L2-1","xp":10,"dia":2,"tipo":"leitura"},{"id":"T2-1-0","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-1-1","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-1-2","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-1-3","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-1-4","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-1-5","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-1-6","xp":3,"dia":2,"tipo":"topico"},{"id":"L2-2","xp":10,"dia":2,"tipo":"leitura"},{"id":"T2-2-0","xp":3,"dia":2,"tipo":"topico"},{"id":"L3-0","xp":10,"dia":3,"tipo":"leitura"},{"id":"T3-0-0","xp":3,"dia":3,"tipo":"topico"},{"id":"L3-1","xp":10,"dia":3,"tipo":"leitura"},{"id":"T3-1-0","xp":3,"dia":3,"tipo":"topico"},{"id":"T3-1-1","xp":3,"dia":3,"tipo":"topico"},{"id":"T3-1-2","xp":3,"dia":3,"tipo":"topico"},{"id":"T3-1-3","xp":3,"dia":3,"tipo":"topico"},{"id":"T3-1-4","xp":3,"dia":3,"tipo":"topico"},{"id":"T3-1-5","xp":3,"dia":3,"tipo":"topico"},{"id":"T3-1-6","xp":3,"dia":3,"tipo":"topico"},{"id":"L3-2","xp":10,"dia":3,"tipo":"leitura"},{"id":"T3-2-0","xp":3,"dia":3,"tipo":"topico"},{"id":"L3-3","xp":10,"dia":3,"tipo":"leitura"},{"id":"T3-3-0","xp":3,"dia":3,"tipo":"topico"},{"id":"L4-0","xp":10,"dia":4,"tipo":"leitura"},{"id":"T4-0-0","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-0-1","xp":3,"dia":4,"tipo":"topico"},{"id":"L4-1","xp":10,"dia":4,"tipo":"leitura"},{"id":"T4-1-0","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-1-1","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-1-2","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-1-3","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-1-4","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-1-5","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-1-6","xp":3,"dia":4,"tipo":"topico"},{"id":"L4-2","xp":10,"dia":4,"tipo":"leitura"},{"id":"L4-3","xp":10,"dia":4,"tipo":"leitura"},{"id":"L5-0","xp":10,"dia":5,"tipo":"leitura"},{"id":"T5-0-0","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-0-1","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-0-2","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-0-3","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-0-4","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-0-5","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-0-6","xp":3,"dia":5,"tipo":"topico"},{"id":"L5-1","xp":10,"dia":5,"tipo":"leitura"},{"id":"T5-1-0","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-1-1","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-1-2","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-1-3","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-1-4","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-1-5","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-1-6","xp":3,"dia":5,"tipo":"topico"},{"id":"L5-2","xp":10,"dia":5,"tipo":"leitura"},{"id":"L6-0","xp":10,"dia":6,"tipo":"leitura"},{"id":"T6-0-0","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-0-1","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-0-2","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-0-3","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-0-4","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-0-5","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-0-6","xp":3,"dia":6,"tipo":"topico"},{"id":"L6-1","xp":10,"dia":6,"tipo":"leitura"},{"id":"T6-1-0","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-1-1","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-1-2","xp":3,"dia":6,"tipo":"topico"},{"id":"L6-2","xp":10,"dia":6,"tipo":"leitura"},{"id":"T6-2-0","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-2-1","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-2-2","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-2-3","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-2-4","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-2-5","xp":3,"dia":6,"tipo":"topico"},{"id":"L6-3","xp":10,"dia":6,"tipo":"leitura"},{"id":"L7-0","xp":10,"dia":7,"tipo":"leitura"},{"id":"L7-1","xp":10,"dia":7,"tipo":"leitura"},{"id":"L7-2","xp":10,"dia":7,"tipo":"leitura"},{"id":"L8-0","xp":10,"dia":8,"tipo":"leitura"},{"id":"T8-0-0","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-0-1","xp":3,"dia":8,"tipo":"topico"},{"id":"L8-1","xp":10,"dia":8,"tipo":"leitura"},{"id":"T8-1-0","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-1-1","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-1-2","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-1-3","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-1-4","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-1-5","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-1-6","xp":3,"dia":8,"tipo":"topico"},{"id":"L8-2","xp":10,"dia":8,"tipo":"leitura"},{"id":"T8-2-0","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-2-1","xp":3,"dia":8,"tipo":"topico"},{"id":"L8-3","xp":10,"dia":8,"tipo":"leitura"},{"id":"T8-3-0","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-3-1","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-3-2","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-3-3","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-3-4","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-3-5","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-3-6","xp":3,"dia":8,"tipo":"topico"},{"id":"L8-4","xp":10,"dia":8,"tipo":"leitura"},{"id":"L9-0","xp":10,"dia":9,"tipo":"leitura"},{"id":"T9-0-0","xp":3,"dia":9,"tipo":"topico"},{"id":"L9-1","xp":10,"dia":9,"tipo":"leitura"},{"id":"T9-1-0","xp":3,"dia":9,"tipo":"topico"},{"id":"T9-1-1","xp":3,"dia":9,"tipo":"topico"},{"id":"T9-1-2","xp":3,"dia":9,"tipo":"topico"},{"id":"T9-1-3","xp":3,"dia":9,"tipo":"topico"},{"id":"T9-1-4","xp":3,"dia":9,"tipo":"topico"},{"id":"T9-1-5","xp":3,"dia":9,"tipo":"topico"},{"id":"T9-1-6","xp":3,"dia":9,"tipo":"topico"},{"id":"L9-2","xp":10,"dia":9,"tipo":"leitura"},{"id":"L10-0","xp":10,"dia":10,"tipo":"leitura"},{"id":"T10-0-0","xp":3,"dia":10,"tipo":"topico"},{"id":"T10-0-1","xp":3,"dia":10,"tipo":"topico"},{"id":"L10-1","xp":10,"dia":10,"tipo":"leitura"},{"id":"T10-1-0","xp":3,"dia":10,"tipo":"topico"},{"id":"T10-1-1","xp":3,"dia":10,"tipo":"topico"},{"id":"L10-2","xp":10,"dia":10,"tipo":"leitura"},{"id":"L11-0","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-1","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-2","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-3","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-4","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-5","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-6","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-7","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-8","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-9","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-10","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-11","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-12","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-13","xp":10,"dia":11,"tipo":"leitura"}],"dias":[{"num":1,"titulo":"O que é uma CMN e por que ela importa no paciente","arco":1},{"num":2,"titulo":"Origem: como a célula fica multinucleada","arco":1},{"num":3,"titulo":"Destino: morte, senescência, progênie — e o confronto do β-gal","arco":1},{"num":4,"titulo":"Poliploide ou multinucleado? O dia do \"é mesmo poliploide?\"","arco":1},{"num":5,"titulo":"Tronquicidade: a tese e o contra. Fecha o arco 1","arco":1},{"num":6,"titulo":"Como se mede ploidia em imagem","arco":2},{"num":7,"titulo":"Limiares, e a decisão do CyNuMorph escrita","arco":2},{"num":8,"titulo":"Validação e estatística: o n, a métrica e a réplica","arco":2},{"num":9,"titulo":"O meu trabalho","arco":2},{"num":10,"titulo":"Curiosidade e horizonte","arco":2},{"num":11,"titulo":"Opcional: micronúcleos, que deixaram de ser só o braço paralelo","arco":2}],"totalXP":793,"xpQuiz":20,"quizDias":[1,2,3,4,5,6,7,8,9,10,11],"diasComQuiz":11,"arco1":[1,2,3,4,5]};
+<script>var DADOS = {"itens":[{"id":"L1-0","xp":10,"dia":1,"tipo":"leitura"},{"id":"T1-0-0","xp":3,"dia":1,"tipo":"topico"},{"id":"T1-0-1","xp":3,"dia":1,"tipo":"topico"},{"id":"T1-0-2","xp":3,"dia":1,"tipo":"topico"},{"id":"T1-0-3","xp":3,"dia":1,"tipo":"topico"},{"id":"T1-0-4","xp":3,"dia":1,"tipo":"topico"},{"id":"T1-0-5","xp":3,"dia":1,"tipo":"topico"},{"id":"L1-1","xp":10,"dia":1,"tipo":"leitura"},{"id":"T1-1-0","xp":3,"dia":1,"tipo":"topico"},{"id":"L1-2","xp":10,"dia":1,"tipo":"leitura"},{"id":"L2-0","xp":10,"dia":2,"tipo":"leitura"},{"id":"T2-0-0","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-0-1","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-0-2","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-0-3","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-0-4","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-0-5","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-0-6","xp":3,"dia":2,"tipo":"topico"},{"id":"L2-1","xp":10,"dia":2,"tipo":"leitura"},{"id":"T2-1-0","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-1-1","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-1-2","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-1-3","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-1-4","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-1-5","xp":3,"dia":2,"tipo":"topico"},{"id":"T2-1-6","xp":3,"dia":2,"tipo":"topico"},{"id":"L2-2","xp":10,"dia":2,"tipo":"leitura"},{"id":"T2-2-0","xp":3,"dia":2,"tipo":"topico"},{"id":"L3-0","xp":10,"dia":3,"tipo":"leitura"},{"id":"T3-0-0","xp":3,"dia":3,"tipo":"topico"},{"id":"L3-1","xp":10,"dia":3,"tipo":"leitura"},{"id":"T3-1-0","xp":3,"dia":3,"tipo":"topico"},{"id":"T3-1-1","xp":3,"dia":3,"tipo":"topico"},{"id":"T3-1-2","xp":3,"dia":3,"tipo":"topico"},{"id":"T3-1-3","xp":3,"dia":3,"tipo":"topico"},{"id":"T3-1-4","xp":3,"dia":3,"tipo":"topico"},{"id":"T3-1-5","xp":3,"dia":3,"tipo":"topico"},{"id":"T3-1-6","xp":3,"dia":3,"tipo":"topico"},{"id":"L3-2","xp":10,"dia":3,"tipo":"leitura"},{"id":"T3-2-0","xp":3,"dia":3,"tipo":"topico"},{"id":"L3-3","xp":10,"dia":3,"tipo":"leitura"},{"id":"T3-3-0","xp":3,"dia":3,"tipo":"topico"},{"id":"L4-0","xp":10,"dia":4,"tipo":"leitura"},{"id":"T4-0-0","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-0-1","xp":3,"dia":4,"tipo":"topico"},{"id":"L4-1","xp":10,"dia":4,"tipo":"leitura"},{"id":"T4-1-0","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-1-1","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-1-2","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-1-3","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-1-4","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-1-5","xp":3,"dia":4,"tipo":"topico"},{"id":"T4-1-6","xp":3,"dia":4,"tipo":"topico"},{"id":"L4-2","xp":10,"dia":4,"tipo":"leitura"},{"id":"L4-3","xp":10,"dia":4,"tipo":"leitura"},{"id":"L5-0","xp":10,"dia":5,"tipo":"leitura"},{"id":"T5-0-0","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-0-1","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-0-2","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-0-3","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-0-4","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-0-5","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-0-6","xp":3,"dia":5,"tipo":"topico"},{"id":"L5-1","xp":10,"dia":5,"tipo":"leitura"},{"id":"T5-1-0","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-1-1","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-1-2","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-1-3","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-1-4","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-1-5","xp":3,"dia":5,"tipo":"topico"},{"id":"T5-1-6","xp":3,"dia":5,"tipo":"topico"},{"id":"L5-2","xp":10,"dia":5,"tipo":"leitura"},{"id":"L6-0","xp":10,"dia":6,"tipo":"leitura"},{"id":"T6-0-0","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-0-1","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-0-2","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-0-3","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-0-4","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-0-5","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-0-6","xp":3,"dia":6,"tipo":"topico"},{"id":"L6-1","xp":10,"dia":6,"tipo":"leitura"},{"id":"T6-1-0","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-1-1","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-1-2","xp":3,"dia":6,"tipo":"topico"},{"id":"L6-2","xp":10,"dia":6,"tipo":"leitura"},{"id":"T6-2-0","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-2-1","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-2-2","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-2-3","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-2-4","xp":3,"dia":6,"tipo":"topico"},{"id":"T6-2-5","xp":3,"dia":6,"tipo":"topico"},{"id":"L6-3","xp":10,"dia":6,"tipo":"leitura"},{"id":"L7-0","xp":10,"dia":7,"tipo":"leitura"},{"id":"L7-1","xp":10,"dia":7,"tipo":"leitura"},{"id":"L7-2","xp":10,"dia":7,"tipo":"leitura"},{"id":"L8-0","xp":10,"dia":8,"tipo":"leitura"},{"id":"T8-0-0","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-0-1","xp":3,"dia":8,"tipo":"topico"},{"id":"L8-1","xp":10,"dia":8,"tipo":"leitura"},{"id":"T8-1-0","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-1-1","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-1-2","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-1-3","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-1-4","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-1-5","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-1-6","xp":3,"dia":8,"tipo":"topico"},{"id":"L8-2","xp":10,"dia":8,"tipo":"leitura"},{"id":"T8-2-0","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-2-1","xp":3,"dia":8,"tipo":"topico"},{"id":"L8-3","xp":10,"dia":8,"tipo":"leitura"},{"id":"T8-3-0","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-3-1","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-3-2","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-3-3","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-3-4","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-3-5","xp":3,"dia":8,"tipo":"topico"},{"id":"T8-3-6","xp":3,"dia":8,"tipo":"topico"},{"id":"L8-4","xp":10,"dia":8,"tipo":"leitura"},{"id":"L9-0","xp":10,"dia":9,"tipo":"leitura"},{"id":"T9-0-0","xp":3,"dia":9,"tipo":"topico"},{"id":"L9-1","xp":10,"dia":9,"tipo":"leitura"},{"id":"T9-1-0","xp":3,"dia":9,"tipo":"topico"},{"id":"T9-1-1","xp":3,"dia":9,"tipo":"topico"},{"id":"T9-1-2","xp":3,"dia":9,"tipo":"topico"},{"id":"T9-1-3","xp":3,"dia":9,"tipo":"topico"},{"id":"T9-1-4","xp":3,"dia":9,"tipo":"topico"},{"id":"T9-1-5","xp":3,"dia":9,"tipo":"topico"},{"id":"T9-1-6","xp":3,"dia":9,"tipo":"topico"},{"id":"L9-2","xp":10,"dia":9,"tipo":"leitura"},{"id":"L10-0","xp":10,"dia":10,"tipo":"leitura"},{"id":"T10-0-0","xp":3,"dia":10,"tipo":"topico"},{"id":"T10-0-1","xp":3,"dia":10,"tipo":"topico"},{"id":"L10-1","xp":10,"dia":10,"tipo":"leitura"},{"id":"T10-1-0","xp":3,"dia":10,"tipo":"topico"},{"id":"T10-1-1","xp":3,"dia":10,"tipo":"topico"},{"id":"L10-2","xp":10,"dia":10,"tipo":"leitura"},{"id":"L11-0","xp":10,"dia":11,"tipo":"leitura"},{"id":"T11-0-0","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-0-1","xp":3,"dia":11,"tipo":"topico"},{"id":"L11-1","xp":10,"dia":11,"tipo":"leitura"},{"id":"T11-1-0","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-1-1","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-1-2","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-1-3","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-1-4","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-1-5","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-1-6","xp":3,"dia":11,"tipo":"topico"},{"id":"L11-2","xp":10,"dia":11,"tipo":"leitura"},{"id":"T11-2-0","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-2-1","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-2-2","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-2-3","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-2-4","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-2-5","xp":3,"dia":11,"tipo":"topico"},{"id":"L11-3","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-4","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-5","xp":10,"dia":11,"tipo":"leitura"},{"id":"T11-5-0","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-5-1","xp":3,"dia":11,"tipo":"topico"},{"id":"L11-6","xp":10,"dia":11,"tipo":"leitura"},{"id":"T11-6-0","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-6-1","xp":3,"dia":11,"tipo":"topico"},{"id":"L11-7","xp":10,"dia":11,"tipo":"leitura"},{"id":"T11-7-0","xp":3,"dia":11,"tipo":"topico"},{"id":"T11-7-1","xp":3,"dia":11,"tipo":"topico"},{"id":"L11-8","xp":10,"dia":11,"tipo":"leitura"},{"id":"L11-9","xp":10,"dia":11,"tipo":"leitura"},{"id":"L12-0","xp":10,"dia":12,"tipo":"leitura"},{"id":"T12-0-0","xp":3,"dia":12,"tipo":"topico"},{"id":"T12-0-1","xp":3,"dia":12,"tipo":"topico"},{"id":"L12-1","xp":10,"dia":12,"tipo":"leitura"},{"id":"L12-2","xp":10,"dia":12,"tipo":"leitura"},{"id":"T12-2-0","xp":3,"dia":12,"tipo":"topico"},{"id":"L12-3","xp":10,"dia":12,"tipo":"leitura"},{"id":"T12-3-0","xp":3,"dia":12,"tipo":"topico"},{"id":"T12-3-1","xp":3,"dia":12,"tipo":"topico"},{"id":"T12-3-2","xp":3,"dia":12,"tipo":"topico"},{"id":"L12-4","xp":10,"dia":12,"tipo":"leitura"}],"dias":[{"num":1,"titulo":"O que é uma CMN e por que ela importa no paciente","arco":1},{"num":2,"titulo":"Origem: como a célula fica multinucleada","arco":1},{"num":3,"titulo":"Destino: morte, senescência, progênie — e o confronto do β-gal","arco":1},{"num":4,"titulo":"Poliploide ou multinucleado? O dia do \"é mesmo poliploide?\"","arco":1},{"num":5,"titulo":"Tronquicidade: a tese e o contra. Fecha o arco 1","arco":1},{"num":6,"titulo":"Como se mede ploidia em imagem","arco":2},{"num":7,"titulo":"Limiares, e a decisão do CyNuMorph escrita","arco":2},{"num":8,"titulo":"Validação e estatística: o n, a métrica e a réplica","arco":2},{"num":9,"titulo":"O meu trabalho","arco":2},{"num":10,"titulo":"Curiosidade e horizonte","arco":2},{"num":11,"titulo":"Opcional: micronúcleos, que deixaram de ser só o braço paralelo","arco":2},{"num":12,"titulo":"Extra: o CyNuMorph confrontado com o que o campo já construiu","arco":2}],"totalXP":884,"xpQuiz":20,"quizDias":[1,2,3,4,5,6,7,8,9,10,11,12],"diasComQuiz":12,"arco1":[1,2,3,4,5]};
 
 var CHAVE = 'intensivo.v2';
 var NIVEIS = [
@@ -656,14 +773,109 @@ function zerar(){
 document.addEventListener('DOMContentLoaded', function(){
   for(var i=0;i<DADOS.dias.length;i++){
     var n = DADOS.dias[i].num, p = pctDoDia(n);
-    var c = document.getElementById('cel-'+n);
-    if(c) c.className = 'cel' + (p>=100 ? ' pronto' : '');
-    var a = document.getElementById('canel-'+n);
-    if(a) a.style.setProperty('--p', p);
-    var t = document.getElementById('canelt-'+n);
-    if(t) t.textContent = p + '%';
+    var b = document.getElementById('mb-' + n);
+    if(b) b.style.width = p + '%';
+    var tx = document.getElementById('mp-' + n);
+    if(tx) tx.textContent = p + '%';
+    var c = document.getElementById('cc-' + n);
+    if(c) c.className = 'cal-cel' + (p >= 100 ? ' pronto' : '');
+    var cp = document.getElementById('cp-' + n);
+    if(cp) cp.textContent = p + '%';
   }
   pintarLateral();
+});
+
+
+/* ---- bloquinho: vive no mesmo EST, ent\u00e3o sai junto no salvar c\u00f3pia ---- */
+function notas(){ EST.notas = EST.notas || {}; return EST.notas; }
+var _tn = null;
+function guardarNotas(){
+  if(!gravar(EST)){
+    var s = document.getElementById('bl-st');
+    if(s) s.textContent = 'este navegador n\u00e3o est\u00e1 guardando';
+    return;
+  }
+  var s = document.getElementById('bl-st');
+  if(s){
+    s.textContent = 'guardado \u00b7 ' + new Date().toLocaleTimeString().slice(0,5);
+    if(_tn) clearTimeout(_tn);
+    _tn = setTimeout(function(){ s.textContent = 'guardado neste navegador'; }, 2600);
+  }
+}
+function pintarNotas(){
+  var n = notas(), total = 0;
+  var ta = document.querySelectorAll('textarea[data-gaveta]');
+  for(var i=0;i<ta.length;i++){
+    var g = ta[i].getAttribute('data-gaveta');
+    var txt = n[g] || '';
+    total += txt.trim().length;
+    var q = document.getElementById('qtd-' + g);
+    if(q){
+      var linhas = txt.trim() ? txt.trim().split(/\n+/).filter(function(l){ return l.trim(); }).length : 0;
+      q.textContent = linhas;
+    }
+  }
+  var f = document.getElementById('fab');
+  if(f) f.className = 'fab' + (total ? ' tem' : '');
+}
+function verBloco(mostrar){
+  var b = document.getElementById('bloco');
+  if(!b) return;
+  var abrir = (mostrar === undefined) ? b.className.indexOf('ver') < 0 : !!mostrar;
+  b.className = 'bloco' + (abrir ? ' ver' : '');
+  if(abrir){
+    var t = b.querySelector('details[open] textarea');
+    if(t) t.focus();
+  }
+}
+function baixarNotas(){
+  var n = notas(), partes = ['# Bloquinho do intensivo\n', '', '_' + hoje() + '_', ''];
+  var ta = document.querySelectorAll('textarea[data-gaveta]');
+  var algo = false;
+  for(var i=0;i<ta.length;i++){
+    var g = ta[i].getAttribute('data-gaveta');
+    var nome = ta[i].closest('details').querySelector('summary').textContent
+                 .replace(/\u25b8/g,'').replace(/\d+$/,'').trim();
+    var txt = (n[g] || '').trim();
+    if(!txt) continue;
+    algo = true;
+    partes.push('## ' + nome, '', txt, '');
+  }
+  if(!algo){ avisar('nada escrito ainda'); return; }
+  var blob = new Blob([partes.join('\n')], {type:'text/markdown'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'bloquinho-intensivo-' + hoje() + '.md';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  avisar('baixado \u2014 cole no vault');
+}
+function limparNotas(){
+  if(!confirm('Apagar tudo o que est\u00e1 escrito no bloquinho?')) return;
+  EST.notas = {};
+  gravar(EST);
+  var ta = document.querySelectorAll('textarea[data-gaveta]');
+  for(var i=0;i<ta.length;i++){ ta[i].value = ''; }
+  pintarNotas();
+}
+document.addEventListener('DOMContentLoaded', function(){
+  var n = notas();
+  var ta = document.querySelectorAll('textarea[data-gaveta]');
+  for(var i=0;i<ta.length;i++){
+    (function(el){
+      var g = el.getAttribute('data-gaveta');
+      el.value = n[g] || '';
+      el.addEventListener('input', function(){
+        notas()[g] = el.value;
+        pintarNotas();
+        if(_tn) clearTimeout(_tn);
+        _tn = setTimeout(guardarNotas, 450);
+      });
+    })(ta[i]);
+  }
+  pintarNotas();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){ verBloco(false); }
 });
 </script>
 </body></html>
