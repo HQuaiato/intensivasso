@@ -1,22 +1,19 @@
 # Intensivo — dez dias de leitura
 
-Checklist dos dez dias de leitura intensiva sobre células tumorais multinucleadas,
-mais o dia 11 opcional sobre micronúcleos. Uma página só, sem dependência nenhuma:
-abre num clique e guarda o progresso no próprio navegador.
+Site de estudo do plano **META 7** (dez dias de leitura intensiva, mais um dia 11
+opcional) sobre células tumorais multinucleadas.
 
-- **49 leituras** distribuídas em 11 dias, cada uma com o que ler e o que pular
-- **DOI** de cada referência; os PDFs ficam no vault, no computador, e não sobem aqui
-- **Roteiro de vídeo em 8 dias**, com o prompt pronto para colar no NotebookLM e botão de copiar.
-  Os dias 3, 6 e 8 não têm, de propósito, e a página diz a razão de cada um
-- XP, níveis, anel de progresso por dia, sequência de dias seguidos e 8 conquistas
-- **Salvar cópia / restaurar** em JSON — limpar os dados do navegador apaga o progresso
+Três páginas:
 
-## Como abrir
+- **index.html** — os onze dias: leituras com o que ler e o que pular, resultados
+  em tópicos, roteiro de vídeo e um teste de cinco perguntas por dia, com revisão
+  que explica por que cada alternativa errada era errada.
+- **cronograma.html** — a visão de calendário, com a carga de cada dia.
+- **progresso.html** — a curva de avanço ao longo dos dias.
 
-Baixe o `index.html` e abra no navegador, ou acesse pelo GitHub Pages se estiver ligado.
+O progresso fica no navegador (`localStorage`), com a data de cada marca. Use
+**salvar cópia** para levar de um dispositivo a outro.
 
-## De onde vem
-
-Gerado a partir da nota `01 Mestrado/Estudo/META 7` do vault, por
-`99 Sistema/scripts/gerar_cronograma.py --web`. **Não edite o `index.html` à mão:**
-a próxima geração sobrescreve. Mude a nota e gere de novo.
+Tudo é gerado do vault por `gerar_cronograma.py`; nada é escrito à mão no HTML.
+Os PDFs dos artigos **não** são publicados — são trabalhos de terceiros. Onde o
+artigo tem texto completo livre no PubMed Central, há um botão para ele.
