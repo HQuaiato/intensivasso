@@ -146,15 +146,18 @@ a.ref{color:#c4b5fd;border-bottom:1px solid rgba(196,181,253,.28)}
 :root{--cor:#a78bfa}
 *{box-sizing:border-box}
 body{margin:0}
-.app{display:grid;grid-template-columns:268px minmax(0,1fr);align-items:start;
- max-width:1720px;margin:0 auto}
-.coluna{min-width:0}
-.principal{min-width:0;padding:0 30px 72px}
+/* a lateral encosta na borda da janela e ocupa a altura toda, como no Opera;
+   quem centraliza é o conteúdo, dentro da coluna que sobra */
+.app{display:block}
+.lateral{position:fixed;left:0;top:0;bottom:0;width:268px;z-index:50}
+.coluna{min-width:0;margin-left:268px}
+.principal{min-width:0;max-width:1180px;margin:0 auto;padding:0 32px 72px}
 
 /* ---------- barra de progresso, fina, no topo ---------- */
 .topo{position:sticky;top:0;z-index:40;background:rgba(15,17,21,.96);
  backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
-.topo .linha{display:flex;align-items:center;gap:14px;padding:9px 26px}
+.topo .linha{display:flex;align-items:center;gap:14px;padding:9px 32px;
+ max-width:1180px;margin:0 auto}
 .topo .tt{font-weight:650;font-size:14px;letter-spacing:-.01em;white-space:nowrap}
 .topo .tt small{display:block;font-weight:400;font-size:11.5px;color:var(--mais-fraco);
  letter-spacing:0}
@@ -166,9 +169,8 @@ body{margin:0}
 .num{font:600 12.5px/1 ui-monospace,Menlo,monospace;color:var(--fraco);white-space:nowrap}
 
 /* ---------- barra lateral ---------- */
-.lateral{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
- border-right:1px solid var(--linha);background:var(--bg2);padding:20px 16px 28px;
- scrollbar-width:thin}
+.lateral{height:100vh;overflow-y:auto;border-right:1px solid var(--linha);
+ background:var(--bg2);padding:20px 16px 28px;scrollbar-width:thin}
 .marca{font-weight:700;font-size:15.5px;letter-spacing:-.015em;margin:0 0 3px}
 .marca span{display:block;font-weight:400;font-size:11.5px;color:var(--mais-fraco);
  letter-spacing:.04em;text-transform:uppercase;margin-top:4px}
@@ -512,7 +514,9 @@ details.bl textarea:focus{border-color:var(--cor)}
 
 @media (max-width:900px){
  .app{grid-template-columns:1fr}
- .lateral{position:static;height:auto;border-right:0;border-bottom:1px solid var(--linha)}
+ .lateral{position:static;width:auto;height:auto;border-right:0;
+  border-bottom:1px solid var(--linha)}
+ .coluna{margin-left:0}
  .principal{padding:0 16px 48px}
  .topo .linha{padding:9px 16px}
  .cqs{flex-direction:row;flex-wrap:wrap}
